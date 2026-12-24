@@ -1,8 +1,8 @@
 import { defineConfig } from 'astro/config';
 
 export default defineConfig({
-  site: 'https://ramantiw45.github.io',
-  base: '/Portfolio/',
+  site: 'https://ramantiwari.me',
+  base: '/',
   output: 'static',
   trailingSlash: 'always',
   build: {

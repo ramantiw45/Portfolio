@@ -21,8 +21,8 @@ interface Props {
 }
 
 const { title, description = SITE.description, activePath } = Astro.props;
-const canonicalUrl = new URL(Astro.url.pathname, Astro.site || 'https://ramantiw45.github.io').toString();
-const ogImageUrl = new URL(withBase('/images/og.png'), Astro.site || 'https://ramantiw45.github.io').toString();
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site || 'https://ramantiwari.me').toString();
+const ogImageUrl = new URL(withBase('/images/og.png'), Astro.site || 'https://ramantiwari.me').toString();
 ---
 
 <!doctype html>

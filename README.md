@@ -4,7 +4,7 @@
 
 Personal static portfolio built with **Astro** for **Raman Tiwari** (Computer Engineering student, Mumbai University / TCET Mumbai), focused on Java Full Stack development, backend system architecture, and cloud infrastructure.
 
-- **Live site:** https://ramantiw45.github.io/Portfolio/
+- **Live site:** https://ramantiwari.me
 - **Repository:** https://github.com/ramantiw45/Portfolio
 
 ---
@@ -44,7 +44,7 @@ All four projects carry equal visual weight and link directly to both their live
 
 ## Tech Stack & Design System
 
-- **Framework:** [Astro](https://astro.build/) v5 (`output: 'static'`, `base: '/Portfolio/'`)
+- **Framework:** [Astro](https://astro.build/) v5 (`output: 'static'`, `site: 'https://ramantiwari.me'`, `base: '/'`)
 - **Typography (self-hosted via `@fontsource`):** `Instrument Serif`, `DM Sans`, `IBM Plex Mono`
 - **Icons:** Inline SVGs — 19 logos from `simple-icons` (dev dependency) + 6 custom colored vector marks (AWS, Azure, SQL, VS Code, Groq, Antigravity)
 - **Visual & audio language (`Night Cairn`):** Deep blue-black sky gradient leaning toward black (`#07090f` → `#0c101a` → `#111726`), twinkling starfield, layered distant ridges with horizon mist, translucent hairline panels, dual opposite-direction marquees (`25` tools), scroll progress hairline, scroll reveals, subtle starlight click ripples, and a delicate Web Audio click chime (zero external audio files).
@@ -72,7 +72,7 @@ npm run build
 npm run preview
 ```
 
-> With `base: '/Portfolio/'` configured for GitHub Pages, the local preview is served at `http://localhost:4321/Portfolio/`.
+> The local preview runs at `http://localhost:4321/`.
 
 ---
 
@@ -160,8 +160,8 @@ npm run study -- sync java-full-course-2026
 
 1. Push changes to the `main` branch of `https://github.com/ramantiw45/Portfolio`.
 2. In the repository on GitHub, ensure **Settings → Pages → Build and deployment → Source** is set to **GitHub Actions**.
-3. The workflow in `.github/workflows/deploy.yml` builds the Astro static bundle and deploys it to:
-   **https://ramantiw45.github.io/Portfolio/**
+3. The workflow in `.github/workflows/deploy.yml` builds the Astro static bundle (with `public/CNAME`) and deploys it to:
+   **https://ramantiwari.me**
 
 All internal links and asset paths route through `withBase()` in `src/data/site.ts`, so changing `base` in `astro.config.mjs` (for example, to `'/'` with a custom domain) updates every route automatically.
 

@@ -32,7 +32,7 @@ async function askPush(rl) {
     execFileSync('git', ['add', 'src/data/courses/'], { stdio: 'inherit' });
     execFileSync('git', ['commit', '-m', 'chore(learning): update study log'], { stdio: 'inherit' });
     execFileSync('git', ['push', 'origin', 'main'], { stdio: 'inherit' });
-    console.log('\nPushed! GitHub Pages will update shortly at https://ramantiw45.github.io/Portfolio/MyUpdates/\n');
+    console.log('\nPushed! GitHub Pages will update shortly at https://ramantiwari.me/MyUpdates/\n');
   } catch (err) {
     console.error('\nCould not push automatically. Check git status/connection and try again.\n');
   }
