@@ -6,6 +6,7 @@ export interface CourseVideo {
   watched: boolean;
   watchedAt?: string;
   note?: string;
+  postUrl?: string;
 }
 
 export interface Course {
@@ -50,8 +51,15 @@ export function getCourseStats(course: Course) {
 }
 
 export function getLatestWatched(course: Course, limit = 5): CourseVideo[] {
+  const seen = new Set<string>();
   return course.videos
-    .filter((v) => v.watched)
+    .filter((v) => {
+      if (!v.watched) return false;
+      const key = v.id || String(v.number);
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    })
     .sort((a, b) => b.number - a.number)
     .slice(0, limit);
 }

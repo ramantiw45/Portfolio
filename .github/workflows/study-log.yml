@@ -29,6 +29,9 @@ jobs:
         id: update
         env:
           ISSUE_BODY: ${{ github.event.issue.body }}
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          REPO: ${{ github.repository }}
         run: |
           node -e '
             const { execFileSync } = require("node:child_process");
@@ -46,18 +49,39 @@ jobs:
             const course = (sections["course slug"] || "").trim();
             const video = (sections["video number"] || "").trim();
             const note = (sections["what i learned today (optional)"] || "").trim();
+            const postUrl = (sections["x post link (optional)"] || "").trim();
 
             const env = { ...process.env };
             if (course) env.COURSE_SLUG = course;
 
             let args = [];
-            if (action === "log") args = ["scripts/study-log.mjs", "log", video, ...(note ? [note] : [])];
-            else if (action === "note") args = ["scripts/study-log.mjs", "note", video, note];
-            else if (action === "complete") args = ["scripts/study-log.mjs", "complete", ...(course ? [course] : [])];
-            else throw new Error("Unsupported action: " + action);
+            if (action === "log") {
+              args = ["scripts/study-log.mjs", "log", video];
+              if (note) args.push(note);
+              if (postUrl) args.push("--x", postUrl);
+            } else if (action === "note") {
+              args = ["scripts/study-log.mjs", "note", video];
+              if (note) args.push(note);
+              if (postUrl) args.push("--x", postUrl);
+            } else if (action === "post") {
+              args = ["scripts/study-log.mjs", "post", video, postUrl];
+            } else if (action === "complete") {
+              args = ["scripts/study-log.mjs", "complete"];
+              if (course) args.push(course);
+            } else {
+              throw new Error("Unsupported action: " + action);
+            }
 
-            const out = execFileSync("node", args, { env, encoding: "utf8" });
-            console.log(out);
+            try {
+              const out = execFileSync("node", args, { env, encoding: "utf8" });
+              console.log(out);
+            } catch (err) {
+              const msg = (err.stderr || err.message || "Update failed.").toString().trim();
+              console.error(msg);
+              execFileSync("gh", ["issue", "comment", process.env.ISSUE_NUMBER, "--repo", process.env.REPO, "--body", "Not updated: " + msg], { stdio: "inherit" });
+              execFileSync("gh", ["issue", "close", process.env.ISSUE_NUMBER, "--repo", process.env.REPO], { stdio: "inherit" });
+              process.exit(1);
+            }
           '
 
       - name: Commit and push updated course data

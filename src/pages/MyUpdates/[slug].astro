@@ -96,7 +96,7 @@ const orderedVideos = [...course.videos].sort((a, b) => a.number - b.number);
     </div>
 
     <p class="empty-msg" id="filter-empty" hidden>
-      No lectures have written notes yet — add one anytime with <code>npm run study -- note &lt;#&gt; "..."</code> or the Study Log issue form.
+      No written notes for this course yet.
     </p>
 
     <div class="video-list" id="video-list">
@@ -127,10 +127,25 @@ const orderedVideos = [...course.videos].sort((a, b) => a.number - b.number);
               >
                 {cleanVideoTitle(video.title)}
               </a>
-              {video.watchedAt && (
-                <time class="v-date tabular" datetime={video.watchedAt}>
-                  Completed {formatDateTime(video.watchedAt)}
-                </time>
+              {(video.watchedAt || video.postUrl) && (
+                <div class="v-submeta">
+                  {video.watchedAt && (
+                    <time class="v-date tabular" datetime={video.watchedAt}>
+                      Completed {formatDateTime(video.watchedAt)}
+                    </time>
+                  )}
+                  {video.postUrl && (
+                    <a
+                      class="v-post-link"
+                      href={video.postUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <span>X post</span>
+                      <ArrowIcon name="up-right" size={9} />
+                    </a>
+                  )}
+                </div>
               )}
               {hasNote && <p class="v-note">{video.note}</p>}
             </div>
@@ -404,11 +419,39 @@ const orderedVideos = [...course.videos].sort((a, b) => a.number - b.number);
     color: var(--white);
   }
 
+  .v-submeta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+  }
+
   .v-date {
     font-family: var(--mono);
     font-size: 10.5px;
     letter-spacing: 0.06em;
     color: var(--faint);
+  }
+
+  .v-post-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--body);
+    border-bottom: 1px solid var(--link-line);
+    padding-bottom: 1px;
+    transition:
+      color 0.2s var(--ease-out),
+      border-color 0.2s var(--ease-out);
+  }
+
+  .v-post-link:hover {
+    color: var(--white);
+    border-color: var(--link-line-strong);
   }
 
   .v-note {

@@ -127,11 +127,14 @@ npm run study -- status
 # Mark video #43 watched today (no note)
 npm run study -- log 43
 
-# Mark video #43 watched with a short takeaway
-npm run study -- log 43 "Checked exceptions force explicit recovery paths."
+# Mark video #43 watched with a short takeaway and optional X post link
+npm run study -- log 43 "Checked exceptions force explicit recovery paths." --x "https://x.com/ramantiw45/status/..."
 
-# Add or edit a note on an already-watched video
-npm run study -- note 42 "Parallel streams share the common ForkJoinPool."
+# Add or edit a note (and/or X post link) on an already-watched video
+npm run study -- note 42 "Parallel streams share the common ForkJoinPool." --x "https://x.com/ramantiw45/status/..."
+
+# Attach or update just the X post link on a video
+npm run study -- post 42 "https://x.com/ramantiw45/status/..."
 
 # Mark the active course completed
 npm run study -- complete

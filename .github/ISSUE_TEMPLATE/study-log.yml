@@ -10,6 +10,7 @@ body:
       options:
         - log
         - note
+        - post
         - complete
     validations:
       required: true
@@ -25,7 +26,7 @@ body:
     id: video
     attributes:
       label: Video number
-      description: Required for "log" and "note" actions (e.g. 43).
+      description: Required for "log", "note", and "post" actions (e.g. 43).
       placeholder: "43"
 
   - type: textarea
@@ -34,3 +35,10 @@ body:
       label: What I learned today (optional)
       description: Leave empty if you just want to mark the video watched.
       placeholder: Checked exceptions force callers to handle recovery explicitly...
+
+  - type: input
+    id: post
+    attributes:
+      label: X post link (optional)
+      description: Paste the link to your X post sharing what you learned.
+      placeholder: https://x.com/ramantiw45/status/...

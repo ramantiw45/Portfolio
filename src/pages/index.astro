@@ -186,10 +186,25 @@ const completedCourses = getCompletedCourses();
                   >
                     {cleanVideoTitle(video.title)}
                   </a>
-                  {video.watchedAt && (
-                    <time class="study-video-time tabular" datetime={video.watchedAt}>
-                      Completed {formatDateTime(video.watchedAt)}
-                    </time>
+                  {(video.watchedAt || video.postUrl) && (
+                    <div class="study-video-meta">
+                      {video.watchedAt && (
+                        <time class="study-video-time tabular" datetime={video.watchedAt}>
+                          Completed {formatDateTime(video.watchedAt)}
+                        </time>
+                      )}
+                      {video.postUrl && (
+                        <a
+                          class="study-post-link"
+                          href={video.postUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          <span>X post</span>
+                          <ArrowIcon name="up-right" size={9} />
+                        </a>
+                      )}
+                    </div>
                   )}
                   {video.note && video.note.trim() && (
                     <p class="study-video-note">{video.note}</p>
@@ -832,11 +847,39 @@ const completedCourses = getCompletedCourses();
     color: var(--white);
   }
 
+  .study-video-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+  }
+
   .study-video-time {
     font-family: var(--mono);
     font-size: 10.5px;
     letter-spacing: 0.04em;
     color: var(--faint);
+  }
+
+  .study-post-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--body);
+    border-bottom: 1px solid var(--link-line);
+    padding-bottom: 1px;
+    transition:
+      color 0.2s var(--ease-out),
+      border-color 0.2s var(--ease-out);
+  }
+
+  .study-post-link:hover {
+    color: var(--white);
+    border-color: var(--link-line-strong);
   }
 
   .study-video-note {

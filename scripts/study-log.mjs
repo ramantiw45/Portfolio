@@ -19,6 +19,28 @@ function extractPlaylistId(input) {
   return input.trim();
 }
 
+function validatePostUrl(input) {
+  const clean = (input || '').trim();
+  if (!clean || clean === '_No response_') return '';
+  try {
+    const u = new URL(clean);
+    if (u.protocol !== 'https:' && u.protocol !== 'http:') {
+      throw new Error('Post URL must start with https://');
+    }
+    return u.toString();
+  } catch {
+    throw new Error(`Invalid X post URL: ${clean}`);
+  }
+}
+
+function extractFlag(rawArgs, flag) {
+  const idx = rawArgs.indexOf(flag);
+  if (idx === -1) return { value: '', rest: rawArgs };
+  const value = rawArgs[idx + 1] || '';
+  const rest = [...rawArgs.slice(0, idx), ...rawArgs.slice(idx + 2)];
+  return { value, rest };
+}
+
 async function fetchPlaylist(playlistId) {
   const url = `https://www.youtube.com/playlist?list=${encodeURIComponent(playlistId)}`;
   const res = await fetch(url, {
@@ -59,6 +81,7 @@ async function fetchPlaylist(playlistId) {
           watched: false,
           watchedAt: '',
           note: '',
+          postUrl: '',
         });
       }
       return;
@@ -100,21 +123,21 @@ function resolveActiveSlug() {
     const c = JSON.parse(fs.readFileSync(file, 'utf8'));
     if (c.status === 'active') return c.slug;
   }
-  if (files.length) {
-    return path.basename(files[0], '.json');
-  }
+  if (files.length) return path.basename(files[0], '.json');
   throw new Error('No course files found in src/data/courses/.');
 }
 
 function printSummary(course) {
   const watchedCount = course.videos.filter((v) => v.watched).length;
   const noteCount = course.videos.filter((v) => v.note && v.note.trim()).length;
+  const postCount = course.videos.filter((v) => v.postUrl && v.postUrl.trim()).length;
   console.log(
-    `${course.title} (${course.slug}) — ${watchedCount}/${course.videos.length} watched, ${noteCount} notes, status=${course.status}`
+    `${course.title} (${course.slug}) — ${watchedCount}/${course.videos.length} watched, ${noteCount} notes, ${postCount} X posts, status=${course.status}`
   );
 }
 
-const args = process.argv.slice(2);
+const rawArgs = process.argv.slice(2);
+const { value: xFlagValue, rest: args } = extractFlag(rawArgs, '--x');
 const cmd = args[0] || 'status';
 
 try {
@@ -127,45 +150,73 @@ try {
     const noteArg = cmd === 'log' ? args.slice(2).join(' ') : args.slice(1).join(' ');
     const videoNumber = Number(numArg);
     if (!Number.isInteger(videoNumber) || videoNumber < 1) {
-      throw new Error('Usage: npm run study -- log <videoNumber> [optional note]');
+      throw new Error('Usage: npm run study -- log <videoNumber> [optional note] [--x <url>]');
     }
     const slug = process.env.COURSE_SLUG || resolveActiveSlug();
     const { file, course } = loadCourse(slug);
     const video = course.videos.find((v) => v.number === videoNumber);
     if (!video) throw new Error(`Video #${videoNumber} not found in ${slug} (1–${course.videos.length}).`);
+    if (video.watched) {
+      throw new Error(
+        `Video #${video.number} is already logged (no duplicate entries allowed). Use "note ${video.number} \\"...\\"" to update its note or "post ${video.number} \\"<url>\\"" to attach an X post link.`
+      );
+    }
 
     video.watched = true;
     video.watchedAt = NOW_ISO;
     if (noteArg && noteArg.trim() && noteArg.trim() !== '_No response_') {
       video.note = noteArg.trim();
     }
+    if (xFlagValue) {
+      video.postUrl = validatePostUrl(xFlagValue);
+    }
     course.lastUpdated = NOW_ISO;
     course.currentVideoNumber = Math.max(course.currentVideoNumber || 0, videoNumber);
 
-    const allWatched = course.videos.every((v) => v.watched);
-    if (allWatched) {
+    if (course.videos.every((v) => v.watched)) {
       course.status = 'completed';
-      course.completedAt = TODAY;
+      course.completedAt = NOW_ISO;
     }
 
     saveCourse(file, course);
     console.log(`Logged #${video.number}: ${video.title}`);
     if (video.note) console.log(`Note: ${video.note}`);
+    if (video.postUrl) console.log(`X post: ${video.postUrl}`);
     printSummary(course);
   } else if (cmd === 'note') {
     const videoNumber = Number(args[1]);
     const noteText = args.slice(2).join(' ').trim();
-    if (!Number.isInteger(videoNumber) || videoNumber < 1 || !noteText) {
-      throw new Error('Usage: npm run study -- note <videoNumber> "<note text>"');
+    if (!Number.isInteger(videoNumber) || videoNumber < 1 || (!noteText && !xFlagValue)) {
+      throw new Error('Usage: npm run study -- note <videoNumber> "<note text>" [--x <url>]');
     }
     const slug = process.env.COURSE_SLUG || resolveActiveSlug();
     const { file, course } = loadCourse(slug);
     const video = course.videos.find((v) => v.number === videoNumber);
     if (!video) throw new Error(`Video #${videoNumber} not found in ${slug}.`);
-    video.note = noteText === '_No response_' ? '' : noteText;
+    if (noteText) {
+      video.note = noteText === '_No response_' ? '' : noteText;
+    }
+    if (xFlagValue) {
+      video.postUrl = validatePostUrl(xFlagValue);
+    }
     course.lastUpdated = NOW_ISO;
     saveCourse(file, course);
-    console.log(`Updated note on #${video.number}: ${video.title}`);
+    console.log(`Updated #${video.number}: ${video.title}`);
+    if (video.postUrl) console.log(`X post: ${video.postUrl}`);
+  } else if (cmd === 'post') {
+    const videoNumber = Number(args[1]);
+    const urlInput = args[2] || xFlagValue;
+    if (!Number.isInteger(videoNumber) || videoNumber < 1 || !urlInput) {
+      throw new Error('Usage: npm run study -- post <videoNumber> "<x-post-url>"');
+    }
+    const slug = process.env.COURSE_SLUG || resolveActiveSlug();
+    const { file, course } = loadCourse(slug);
+    const video = course.videos.find((v) => v.number === videoNumber);
+    if (!video) throw new Error(`Video #${videoNumber} not found in ${slug}.`);
+    video.postUrl = validatePostUrl(urlInput);
+    course.lastUpdated = NOW_ISO;
+    saveCourse(file, course);
+    console.log(`Attached X post to #${video.number}: ${video.postUrl}`);
   } else if (cmd === 'complete') {
     const slug = args[1] || process.env.COURSE_SLUG || resolveActiveSlug();
     const { file, course } = loadCourse(slug);
@@ -195,7 +246,7 @@ try {
       status: 'active',
       startedAt: TODAY,
       completedAt: '',
-      lastUpdated: TODAY,
+      lastUpdated: NOW_ISO,
       currentVideoNumber: 0,
       videos: fetched.videos,
     };
@@ -211,16 +262,22 @@ try {
     course.videos = fetched.videos.map((v) => {
       const old = existingById.get(v.id);
       return old
-        ? { ...v, watched: old.watched, watchedAt: old.watchedAt || '', note: old.note || '' }
+        ? {
+            ...v,
+            watched: old.watched,
+            watchedAt: old.watchedAt || '',
+            note: old.note || '',
+            postUrl: old.postUrl || '',
+          }
         : v;
     });
-    course.lastUpdated = TODAY;
+    course.lastUpdated = NOW_ISO;
     saveCourse(file, course);
     console.log(`Synced ${slug} (${course.videos.length} videos).`);
     printSummary(course);
   } else {
     throw new Error(
-      `Unknown command: ${cmd}. Available: status | log <num> [note] | note <num> <text> | complete [slug] | add <slug> <url> | sync [slug]`
+      `Unknown command: ${cmd}. Available: status | log <num> [note] [--x <url>] | note <num> <text> [--x <url>] | post <num> <url> | complete [slug] | add <slug> <url> | sync [slug]`
     );
   }
 } catch (err) {
