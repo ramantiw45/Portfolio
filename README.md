@@ -16,6 +16,8 @@ Personal static portfolio built with **Astro** for **Raman Tiwari** (Computer En
 | `/` | **About (landing)** — portrait, tagline, two-column About bio with key facts, dual colored-logo skills & tools marquees, stacked `My Work` list (`01`–`04`, live + GitHub links), measured readings panel, `Writing` list, and contact band. |
 | `/work/` | Expanded equal-weight 2×2 view of all four live projects with stack details, honest-systems constraints, four measured readings each, live links, and source repository links. |
 | `/writing/` | Editable static list seeded with three published DEV posts (no embedded widgets or runtime fetching). |
+| `/learning/` | Overview of active and completed YouTube courses with progress bars and note counts. |
+| `/learning/[slug]/` | Full per-course lecture log with filters (**Watched**, **With notes**, **All**), YouTube links, and written takeaways. |
 
 ---
 
@@ -104,6 +106,41 @@ npm run preview
 ├── astro.config.mjs               # Static output + GitHub Pages site/base
 ├── DESIGN.md                      # Design system documentation
 └── package.json
+```
+
+---
+
+## Daily Study Log Workflow
+
+The **Currently studying** section on `/` automatically displays your latest **5 watched videos** plus progress for the active course (`src/data/courses/<slug>.json`). Completed courses automatically appear on `/learning/` and `/learning/<slug>/` with every lecture and note you wrote.
+
+### Option 1 — From your phone or browser (GitHub Issue)
+1. Open the repo on GitHub → **Issues → New issue → Log Study Progress**.
+2. Choose **Action** (`log`, `note`, or `complete`), enter the **Video number**, and optionally write **What I learned today**.
+3. Submit the issue. `.github/workflows/study-log.yml` (restricted strictly to `@ramantiw45`) updates the course JSON, commits to `main`, closes the issue with a confirmation comment, and triggers a fresh Pages deploy.
+
+### Option 2 — From your terminal (`npm run study`)
+```bash
+# Check progress across all courses
+npm run study -- status
+
+# Mark video #43 watched today (no note)
+npm run study -- log 43
+
+# Mark video #43 watched with a short takeaway
+npm run study -- log 43 "Checked exceptions force explicit recovery paths."
+
+# Add or edit a note on an already-watched video
+npm run study -- note 42 "Parallel streams share the common ForkJoinPool."
+
+# Mark the active course completed
+npm run study -- complete
+
+# Start a brand-new course (e.g. Spring Boot) directly from its YouTube playlist
+npm run study -- add spring-boot "https://www.youtube.com/playlist?list=..."
+
+# Re-sync playlist titles/count if new videos are added
+npm run study -- sync java-full-course-2026
 ```
 
 ---

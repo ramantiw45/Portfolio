@@ -1,0 +1,80 @@
+name: Update Study Log
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  log-study:
+    if: >-
+      github.actor == 'ramantiw45' &&
+      contains(github.event.issue.labels.*.name, 'study-log')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          ref: main
+
+      - name: Setup Node 24
+        uses: actions/setup-node@v5
+        with:
+          node-version: 24
+
+      - name: Parse issue and update course JSON
+        id: update
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+        run: |
+          node -e '
+            const { execFileSync } = require("node:child_process");
+            const body = process.env.ISSUE_BODY || "";
+            const sections = {};
+            const parts = body.split(/^### /m).slice(1);
+            for (const part of parts) {
+              const nl = part.indexOf("\n");
+              if (nl === -1) continue;
+              const key = part.slice(0, nl).trim().toLowerCase();
+              const val = part.slice(nl + 1).trim();
+              sections[key] = val === "_No response_" ? "" : val;
+            }
+            const action = (sections["action"] || "log").trim();
+            const course = (sections["course slug"] || "").trim();
+            const video = (sections["video number"] || "").trim();
+            const note = (sections["what i learned today (optional)"] || "").trim();
+
+            const env = { ...process.env };
+            if (course) env.COURSE_SLUG = course;
+
+            let args = [];
+            if (action === "log") args = ["scripts/study-log.mjs", "log", video, ...(note ? [note] : [])];
+            else if (action === "note") args = ["scripts/study-log.mjs", "note", video, note];
+            else if (action === "complete") args = ["scripts/study-log.mjs", "complete", ...(course ? [course] : [])];
+            else throw new Error("Unsupported action: " + action);
+
+            const out = execFileSync("node", args, { env, encoding: "utf8" });
+            console.log(out);
+          '
+
+      - name: Commit and push updated course data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data/courses/
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "chore(learning): update study log from issue #${{ github.event.issue.number }}"
+            git push origin main
+          fi
+
+      - name: Close issue with confirmation
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue comment ${{ github.event.issue.number }} --repo ${{ github.repository }} --body "Study log updated and pushed to \`main\`. Your portfolio will rebuild and deploy shortly."
+          gh issue close ${{ github.event.issue.number }} --repo ${{ github.repository }}

@@ -7,7 +7,8 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "study": "node scripts/study-log.mjs"
   },
   "dependencies": {
     "@fontsource/dm-sans": "^5.2.5",

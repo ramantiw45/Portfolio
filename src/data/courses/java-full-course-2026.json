@@ -1,0 +1,527 @@
+{
+  "slug": "java-full-course-2026",
+  "title": "Java Full Course 2026",
+  "channel": "Coder Army",
+  "playlistId": "PLQEaRBV9gAFsR15tNo2QLF9d2qc-c018p",
+  "playlistUrl": "https://www.youtube.com/playlist?list=PLQEaRBV9gAFsR15tNo2QLF9d2qc-c018p",
+  "status": "active",
+  "startedAt": "2026-12-24",
+  "completedAt": "",
+  "lastUpdated": "2026-12-24",
+  "currentVideoNumber": 42,
+  "videos": [
+    {
+      "number": 1,
+      "id": "LBqE4YOvhyc",
+      "title": "JAVA Full Course | Introduction to JAVA | Java Full Course for Beginners in 2026",
+      "url": "https://www.youtube.com/watch?v=LBqE4YOvhyc&list=PLQEaRBV9gAFsR15tNo2QLF9d2qc-c018p",
+      "watched": true,
+      "watchedAt": "",
+      "note": ""
+    },
+    {
+      "number": 2,
+      "id": "pdS8_smlsXA",
+      "title": "Write Your First JAVA Program | JVM, JDK & JRE Explained | JSE vs JEE vs JME | JAVA Full Course #2",
+      "url": "https://www.youtube.com/watch?v=pdS8_smlsXA&list=PLQEaRBV9gAFsR15tNo2QLF9d2qc-c018p",
+      "watched": true,
+      "watchedAt": "",
+      "note": ""
+    },
+    {
+      "number": 3,
+      "id": "NtmULLvsABc",
+      "title": "Java Variables & Data Types Explained | Identifiers, Literals, Keywords | JAVA Full Course #3",
+      "url": "https://www.youtube.com/watch?v=NtmULLvsABc&list=PLQEaRBV9gAFsR15tNo2QLF9d2qc-c018p",
+      "watched": true,
+      "watchedAt": "",
+      "note": ""
+    },
+    {
+      "number": 4,
+      "id": "iV8hy9DdKFM",
+      "title": "How Java Stores Negative & Floating Point Numbers | Java Full Course #4",
+      "url": "https://www.youtube.com/watch?v=iV8hy9DdKFM&list=PLQEaRBV9gAFsR15tNo2QLF9d2qc-c018p",
+      "watched": true,
+      "watchedAt": "",
+      "note": ""
+    },
+    {
+      "number": 5,
+      "id": "QpWha2cLS1c",
+      "title": "Java Type Conversions & Type Promotions Explained | Casting in Java | Java Full Course #5",
+      "url": "https://www.youtube.com/watch?v=QpWha2cLS1c&list=PLQEaRBV9gAFsR15tNo2QLF9d2qc-c018p",
+      "watched": true,
+      "watchedAt": "",
+      "note": ""
+    },
+    {
+      "number": 6,
+      "id": "Tdq4fmDCJH8",
+      "title": "Java Operators | Arithmetic + Unary + Logical + Bitwise + Assignment Operators | Java Full Course #6",
+      "url": "https://www.youtube.com/watch?v=Tdq4fmDCJH8&list=PLQEaRBV9gAFsR15tNo2QLF9d2qc-c018p",
+      "watched": true,
+      "watchedAt": "",
+      "note": ""
+    },
+    {
+      "number": 7,
+      "id": "cdNhXVb5j7o",
+      "title": "Java Conditional Statements | If, If-Else, If-Else-If Ladder, Switch Explained | Full Java Course #7",
+      "url": "https://www.youtube.com/watch?v=cdNhXVb5j7o&list=PLQEaRBV9gAFsR15tNo2QLF9d2qc-c018p",
+      "watched": true,
+      "watchedAt": "",
+      "note": ""
+    },
+    {
+      "number": 8,
+      "id": "d6hNDJrj1bw",
+      "title": "Java Loops & Jump Statements | for, while, do-while, break, continue Explained | Java Full Course #8",
+      "url": "https://www.youtube.com/watch?v=d6hNDJrj1bw&list=PLQEaRBV9gAFsR15tNo2QLF9d2qc-c018p",
+      "watched": true,
+      "watchedAt": "",
+      "note": ""
+    },
+    {
+      "number": 9,
+      "id": "ajNs-dylWIM",
+      "title": "Introduction to Arrays | Declaration, Initialization, Traversal | String Intro | Java Full Course #9",
+      "url": "https://www.youtube.com/watch?v=ajNs-dylWIM&list=PLQEaRBV9gAFsR15tNo2QLF9d2qc-c018p",
+      "watched": true,
+      "watchedAt": "",
+      "note": ""
+    },
+    {
+      "number": 10,
+      "id": "Qg73uiG9b6A",
+      "title": "How Arrays work in Java | Heap, Contiguous Storage, Random Access | Java Full Course #10",
+      "url": "https://www.youtube.com/watch?v=Qg73uiG9b6A&list=PLQEaRBV9gAFsR15tNo2QLF9d2qc-c018p",
+      "watched": true,
+      "watchedAt": "",
+      "note": ""
+    },
+    {
+      "number": 11,
+      "id": "IhtjMWXwNCc",
+      "title": "Java Functions Deep Dive | Recursion | Method Overloading | Java Full Course #11",
+      "url": "https://www.youtube.com/watch?v=IhtjMWXwNCc&list=PLQEaRBV9gAFsR15tNo2QLF9d2qc-c018p",
+      "watched": true,
+      "watchedAt": "",
+      "note": ""
+    },
+    {
+      "number": 12,
+      "id": "tmXD7Kzun54",
+      "title": "Object Oriented Programming  in Java | Classes, Objects, new Keyword | Java Full Course #12",
+      "url": "https://www.youtube.com/watch?v=tmXD7Kzun54&list=PLQEaRBV9gAFsR15tNo2QLF9d2qc-c018p",
+      "watched": true,
+      "watchedAt": "",
+      "note": ""
+    },
+    {
+      "number": 13,
+      "id": "RADpqk79IzQ",
+      "title": "Constructors in Java | Constructor Chaining, Overloading & this | Java Full Course #13",
+      "url": "https://www.youtube.com/watch?v=RADpqk79IzQ&list=PLQEaRBV9gAFsR15tNo2QLF9d2qc-c018p",
+      "watched": true,
+      "watchedAt": "",
+      "note": ""
+    },
+    {
+      "number": 14,
+      "id": "7yd5qO2TPr0",
+      "title": "Objects Deep Dive | Size, Call by Value vs Reference | Shallow vs Deep Copy | Java Full Course #14",
+      "url": "https://www.youtube.com/watch?v=7yd5qO2TPr0&list=PLQEaRBV9gAFsR15tNo2QLF9d2qc-c018p",
+      "watched": true,
+      "watchedAt": "",
+      "note": ""
+    },
+    {
+      "number": 15,
+      "id": "Lyg4ZcrjUBw",
+      "title": "Static & Final in Java | Static Methods, Blocks & String[] args | Java Full Course #15",
+      "url": "https://www.youtube.com/watch?v=Lyg4ZcrjUBw&list=PLQEaRBV9gAFsR15tNo2QLF9d2qc-c018p",
+      "watched": true,
+      "watchedAt": "",
+      "note": ""
+    },
+    {
+      "number": 16,
+      "id": "jfLpzL1VW7Q",
+      "title": "Encapsulation & Inheritance in Java | Java Packages & Super Keyword | Java Full Course #16",
+      "url": "https://www.youtube.com/watch?v=jfLpzL1VW7Q&list=PLQEaRBV9gAFsR15tNo2QLF9d2qc-c018p",
+      "watched": true,
+      "watchedAt": "",
+      "note": ""
+    },
+    {
+      "number": 17,
+      "id": "-L9BcU6Xk2c",
+      "title": "Abstraction & Polymorphism in Depth | Abstract Class vs Interfaces | Java Full Course #17",
+      "url": "https://www.youtube.com/watch?v=-L9BcU6Xk2c&list=PLQEaRBV9gAFsR15tNo2QLF9d2qc-c018p",
+      "watched": true,
+      "watchedAt": "",
+      "note": ""
+    },
+    {
+      "number": 18,
+      "id": "crVwHNW-fX8",
+      "title": "AutoBoxing, Abstract classes & POJOs | Why only one public class in java file | Java Full Course #18",
+      "url": "https://www.youtube.com/watch?v=crVwHNW-fX8&list=PLQEaRBV9gAFsR15tNo2QLF9d2qc-c018p",
+      "watched": true,
+      "watchedAt": "",
+      "note": ""
+    },
+    {
+      "number": 19,
+      "id": "0LaBK28_470",
+      "title": "Java Nested Classes | Static Nested, Inner, Local & Anonymous Classes | Java Full Course #19",
+      "url": "https://www.youtube.com/watch?v=0LaBK28_470&list=PLQEaRBV9gAFsR15tNo2QLF9d2qc-c018p",
+      "watched": true,
+      "watchedAt": "",
+      "note": ""
+    },
+    {
+      "number": 20,
+      "id": "yfMWLZGEPwo",
+      "title": "Java I/O Deep Dive | InputStreams, System.in, Scanner vs BufferedReader | Java Full Course #20",
+      "url": "https://www.youtube.com/watch?v=yfMWLZGEPwo&list=PLQEaRBV9gAFsR15tNo2QLF9d2qc-c018p",
+      "watched": true,
+      "watchedAt": "",
+      "note": ""
+    },
+    {
+      "number": 21,
+      "id": "vgQVz5OdFws",
+      "title": "Immutable Classes in Java | How to Create Immutable Objects | Java Full Course #21",
+      "url": "https://www.youtube.com/watch?v=vgQVz5OdFws&list=PLQEaRBV9gAFsR15tNo2QLF9d2qc-c018p",
+      "watched": true,
+      "watchedAt": "",
+      "note": ""
+    },
+    {
+      "number": 22,
+      "id": "541Zpv6sOKo",
+      "title": "Most Important Class in Java | Object Class (equals, hashCode, toString) | Java Full Course #22",
+      "url": "https://www.youtube.com/watch?v=541Zpv6sOKo&list=PLQEaRBV9gAFsR15tNo2QLF9d2qc-c018p",
+      "watched": true,
+      "watchedAt": "",
+      "note": ""
+    },
+    {
+      "number": 23,
+      "id": "oXhy5dT-0Qs",
+      "title": "Java Enums | Why Not Use int/String for Constants? | Java Full Course #23",
+      "url": "https://www.youtube.com/watch?v=oXhy5dT-0Qs&list=PLQEaRBV9gAFsR15tNo2QLF9d2qc-c018p",
+      "watched": true,
+      "watchedAt": "",
+      "note": ""
+    },
+    {
+      "number": 24,
+      "id": "YLLFHuStkW8",
+      "title": "Java Interfaces Deep Dive | Default Methods, Functional, Marker Interfaces | Java Full Course #24",
+      "url": "https://www.youtube.com/watch?v=YLLFHuStkW8&list=PLQEaRBV9gAFsR15tNo2QLF9d2qc-c018p",
+      "watched": true,
+      "watchedAt": "",
+      "note": ""
+    },
+    {
+      "number": 25,
+      "id": "N0b8lRXtK_Y",
+      "title": "Java Strings | String Pool, Immutability, Internals | Java Full Course #25",
+      "url": "https://www.youtube.com/watch?v=N0b8lRXtK_Y&list=PLQEaRBV9gAFsR15tNo2QLF9d2qc-c018p",
+      "watched": true,
+      "watchedAt": "",
+      "note": ""
+    },
+    {
+      "number": 26,
+      "id": "JcAD9a22Rks",
+      "title": "Java Strings Part 2 | All String Methods + StringBuilder vs StringBuffer | Java Full Course #26",
+      "url": "https://www.youtube.com/watch?v=JcAD9a22Rks&list=PLQEaRBV9gAFsR15tNo2QLF9d2qc-c018p",
+      "watched": true,
+      "watchedAt": "",
+      "note": ""
+    },
+    {
+      "number": 27,
+      "id": "Y7X_ReDF3x8",
+      "title": "Java Generics Deep Dive | Bounded Types using extends | Java Full Course #27",
+      "url": "https://www.youtube.com/watch?v=Y7X_ReDF3x8&list=PLQEaRBV9gAFsR15tNo2QLF9d2qc-c018p",
+      "watched": true,
+      "watchedAt": "",
+      "note": ""
+    },
+    {
+      "number": 28,
+      "id": "Opb2q2WSyes",
+      "title": "Wildcards in Generics | ?, ? extends, ? super  | Java Full Course #28",
+      "url": "https://www.youtube.com/watch?v=Opb2q2WSyes&list=PLQEaRBV9gAFsR15tNo2QLF9d2qc-c018p",
+      "watched": true,
+      "watchedAt": "",
+      "note": ""
+    },
+    {
+      "number": 29,
+      "id": "mW2OO6d6_BE",
+      "title": "Java Collection Framework Explained | Data Structures + Complete Hierarchy | Java Full Course #29",
+      "url": "https://www.youtube.com/watch?v=mW2OO6d6_BE&list=PLQEaRBV9gAFsR15tNo2QLF9d2qc-c018p",
+      "watched": true,
+      "watchedAt": "",
+      "note": ""
+    },
+    {
+      "number": 30,
+      "id": "LVwpxEZ6uMQ",
+      "title": "Iterable Interface in Java | Why Iterator Exists? | For-Each Loop | Java Full Course #30",
+      "url": "https://www.youtube.com/watch?v=LVwpxEZ6uMQ&list=PLQEaRBV9gAFsR15tNo2QLF9d2qc-c018p",
+      "watched": true,
+      "watchedAt": "",
+      "note": ""
+    },
+    {
+      "number": 31,
+      "id": "cazzzwdLAkQ",
+      "title": "Java Collection Interface Deep Dive | Methods & Internals | Java Full Course #31",
+      "url": "https://www.youtube.com/watch?v=cazzzwdLAkQ&list=PLQEaRBV9gAFsR15tNo2QLF9d2qc-c018p",
+      "watched": true,
+      "watchedAt": "",
+      "note": ""
+    },
+    {
+      "number": 32,
+      "id": "OfNtIOGDqzY",
+      "title": "Java List Interface Deep Dive | ArrayList, LinkedList, Vector, Stack | Java Full Course #32",
+      "url": "https://www.youtube.com/watch?v=OfNtIOGDqzY&list=PLQEaRBV9gAFsR15tNo2QLF9d2qc-c018p",
+      "watched": true,
+      "watchedAt": "",
+      "note": ""
+    },
+    {
+      "number": 33,
+      "id": "kzZ1TlGTWmY",
+      "title": "Set & Map Interface in Java | Internal Working of HashMap, HashSet & TreeMap | Java Full Course #33",
+      "url": "https://www.youtube.com/watch?v=kzZ1TlGTWmY&list=PLQEaRBV9gAFsR15tNo2QLF9d2qc-c018p",
+      "watched": true,
+      "watchedAt": "",
+      "note": ""
+    },
+    {
+      "number": 34,
+      "id": "b1Uj_2MPBwA",
+      "title": "Set & Map Methods Explained | EnumMaps, IdentityHashMaps & More | Java Full Course #34",
+      "url": "https://www.youtube.com/watch?v=b1Uj_2MPBwA&list=PLQEaRBV9gAFsR15tNo2QLF9d2qc-c018p",
+      "watched": true,
+      "watchedAt": "",
+      "note": ""
+    },
+    {
+      "number": 35,
+      "id": "zj0-JIc5oPw",
+      "title": "Java Queue Interface Deep Dive | PriorityQueue & Heap Explained | Java Full Course #35",
+      "url": "https://www.youtube.com/watch?v=zj0-JIc5oPw&list=PLQEaRBV9gAFsR15tNo2QLF9d2qc-c018p",
+      "watched": true,
+      "watchedAt": "",
+      "note": ""
+    },
+    {
+      "number": 36,
+      "id": "uUo7AV02vJM",
+      "title": "Comparable Interface in Java | Collections class | Comparing Objects | Java Full Course #36",
+      "url": "https://www.youtube.com/watch?v=uUo7AV02vJM&list=PLQEaRBV9gAFsR15tNo2QLF9d2qc-c018p",
+      "watched": true,
+      "watchedAt": "",
+      "note": ""
+    },
+    {
+      "number": 37,
+      "id": "0V-w2BywAM0",
+      "title": "Java Lambdas & Functional Interfaces | Comparator Interface | Java Full Course #37",
+      "url": "https://www.youtube.com/watch?v=0V-w2BywAM0&list=PLQEaRBV9gAFsR15tNo2QLF9d2qc-c018p",
+      "watched": true,
+      "watchedAt": "",
+      "note": ""
+    },
+    {
+      "number": 38,
+      "id": "IsC0Ms2iFi8",
+      "title": "Lambdas & Functional Interface Deep Dive | Method References & Composition | Java Full Course #38",
+      "url": "https://www.youtube.com/watch?v=IsC0Ms2iFi8&list=PLQEaRBV9gAFsR15tNo2QLF9d2qc-c018p",
+      "watched": true,
+      "watchedAt": "",
+      "note": ""
+    },
+    {
+      "number": 39,
+      "id": "-jHyDEXHr_U",
+      "title": "Introduction to Java Streams | Creation & Architecture | Java Full Course #39",
+      "url": "https://www.youtube.com/watch?v=-jHyDEXHr_U&list=PLQEaRBV9gAFsR15tNo2QLF9d2qc-c018p",
+      "watched": true,
+      "watchedAt": "",
+      "note": ""
+    },
+    {
+      "number": 40,
+      "id": "xqfOH5EA8xo",
+      "title": "Java Stream Methods Deep Dive | All Intermediate & Terminal Operations | Java Full Course #40",
+      "url": "https://www.youtube.com/watch?v=xqfOH5EA8xo&list=PLQEaRBV9gAFsR15tNo2QLF9d2qc-c018p",
+      "watched": true,
+      "watchedAt": "",
+      "note": ""
+    },
+    {
+      "number": 41,
+      "id": "Q75kCaNa35Y",
+      "title": "Java Optional Explained from Scratch | All Methods + Streams Integration | Java Full Course #41",
+      "url": "https://www.youtube.com/watch?v=Q75kCaNa35Y&list=PLQEaRBV9gAFsR15tNo2QLF9d2qc-c018p",
+      "watched": true,
+      "watchedAt": "",
+      "note": ""
+    },
+    {
+      "number": 42,
+      "id": "zrtVQ1ev_0w",
+      "title": "Parallel Streams in Java Explained | Primitive Optional Classes | Java Full Course #42",
+      "url": "https://www.youtube.com/watch?v=zrtVQ1ev_0w&list=PLQEaRBV9gAFsR15tNo2QLF9d2qc-c018p",
+      "watched": true,
+      "watchedAt": "2026-12-24",
+      "note": ""
+    },
+    {
+      "number": 43,
+      "id": "mJg9iQZJEpw",
+      "title": "Java Exception Handling from Scratch | Exceptions vs Errors | Java Full Course #43",
+      "url": "https://www.youtube.com/watch?v=mJg9iQZJEpw&list=PLQEaRBV9gAFsR15tNo2QLF9d2qc-c018p",
+      "watched": false,
+      "watchedAt": "",
+      "note": ""
+    },
+    {
+      "number": 44,
+      "id": "xTxscoajikw",
+      "title": "Exception Hierarchy Deep Dive | throw vs throws | Custom Exceptions | Java Full Course #44",
+      "url": "https://www.youtube.com/watch?v=xTxscoajikw&list=PLQEaRBV9gAFsR15tNo2QLF9d2qc-c018p",
+      "watched": false,
+      "watchedAt": "",
+      "note": ""
+    },
+    {
+      "number": 45,
+      "id": "kjETbH63Pco",
+      "title": "Java Memory Management Explained in Depth | Stack, Heap, Method Area & PC | Java Full Course #45",
+      "url": "https://www.youtube.com/watch?v=kjETbH63Pco&list=PLQEaRBV9gAFsR15tNo2QLF9d2qc-c018p",
+      "watched": false,
+      "watchedAt": "",
+      "note": ""
+    },
+    {
+      "number": 46,
+      "id": "b2HSqC0RGsM",
+      "title": "Java Heap Memory Deep Dive | Garbage Collection Algorithms Explained | Java Full Course #46",
+      "url": "https://www.youtube.com/watch?v=b2HSqC0RGsM&list=PLQEaRBV9gAFsR15tNo2QLF9d2qc-c018p",
+      "watched": false,
+      "watchedAt": "",
+      "note": ""
+    },
+    {
+      "number": 47,
+      "id": "fyAW0W526RM",
+      "title": "Introduction to Multithreading in Java | Process vs Thread  | Java Full Course #47",
+      "url": "https://www.youtube.com/watch?v=fyAW0W526RM&list=PLQEaRBV9gAFsR15tNo2QLF9d2qc-c018p",
+      "watched": false,
+      "watchedAt": "",
+      "note": ""
+    },
+    {
+      "number": 48,
+      "id": "cVRdeQFP5IM",
+      "title": "Java Thread Creation & Lifecycle Explained from Scratch | Java Full Course #48",
+      "url": "https://www.youtube.com/watch?v=cVRdeQFP5IM&list=PLQEaRBV9gAFsR15tNo2QLF9d2qc-c018p",
+      "watched": false,
+      "watchedAt": "",
+      "note": ""
+    },
+    {
+      "number": 49,
+      "id": "ZPxJby0GeOQ",
+      "title": "Thread Methods | sleep, join, yield, interrupt, isAlive, priority & more | Java Full Course #49",
+      "url": "https://www.youtube.com/watch?v=ZPxJby0GeOQ&list=PLQEaRBV9gAFsR15tNo2QLF9d2qc-c018p",
+      "watched": false,
+      "watchedAt": "",
+      "note": ""
+    },
+    {
+      "number": 50,
+      "id": "lrrdN_c0HQ4",
+      "title": "Problems in Multithreading | Race Condition, Visibility, Ordering Explained | Java Full Course #50",
+      "url": "https://www.youtube.com/watch?v=lrrdN_c0HQ4&list=PLQEaRBV9gAFsR15tNo2QLF9d2qc-c018p",
+      "watched": false,
+      "watchedAt": "",
+      "note": ""
+    },
+    {
+      "number": 51,
+      "id": "k9sURAu0xT8",
+      "title": "Monitor Locks in Java | Synchronized Keyword, Static Sync & Custom Locks | Java Full Course #51",
+      "url": "https://www.youtube.com/watch?v=k9sURAu0xT8&list=PLQEaRBV9gAFsR15tNo2QLF9d2qc-c018p",
+      "watched": false,
+      "watchedAt": "",
+      "note": ""
+    },
+    {
+      "number": 52,
+      "id": "EZS19NLnsvc",
+      "title": "Inter Thread Communication in Java | wait(), notify(), notifyAll() Deep Dive | Java Full Course #52",
+      "url": "https://www.youtube.com/watch?v=EZS19NLnsvc&list=PLQEaRBV9gAFsR15tNo2QLF9d2qc-c018p",
+      "watched": false,
+      "watchedAt": "",
+      "note": ""
+    },
+    {
+      "number": 53,
+      "id": "JW6-TCU0iS4",
+      "title": "Java Locks | ReentrantLock, ReadWriteLock, StampedLock, Semaphore & Condition | Java Full Course #53",
+      "url": "https://www.youtube.com/watch?v=JW6-TCU0iS4&list=PLQEaRBV9gAFsR15tNo2QLF9d2qc-c018p",
+      "watched": false,
+      "watchedAt": "",
+      "note": ""
+    },
+    {
+      "number": 54,
+      "id": "ujF2gNsCfBE",
+      "title": "Lock-Free Concurrency in Java | AtomicVariables & CAS Explained | Java Full Course #54",
+      "url": "https://www.youtube.com/watch?v=ujF2gNsCfBE&list=PLQEaRBV9gAFsR15tNo2QLF9d2qc-c018p",
+      "watched": false,
+      "watchedAt": "",
+      "note": ""
+    },
+    {
+      "number": 55,
+      "id": "2nBJPpERul4",
+      "title": "Lock-Free Concurrency in Java - 2 | CAS Retry, Compare-and-Swap & ABA Problem | Java Full Course #55",
+      "url": "https://www.youtube.com/watch?v=2nBJPpERul4&list=PLQEaRBV9gAFsR15tNo2QLF9d2qc-c018p",
+      "watched": false,
+      "watchedAt": "",
+      "note": ""
+    },
+    {
+      "number": 56,
+      "id": "VPtaTUSaBOM",
+      "title": "Executor Framework Deep Dive | ThreadPool, Future & Callable | Java Full Course #56",
+      "url": "https://www.youtube.com/watch?v=VPtaTUSaBOM&list=PLQEaRBV9gAFsR15tNo2QLF9d2qc-c018p",
+      "watched": false,
+      "watchedAt": "",
+      "note": ""
+    },
+    {
+      "number": 57,
+      "id": "FGN225TiXaE",
+      "title": "CompletableFuture, Fork-Join Pool, ThreadLocal & Virtual Threads | Java Full Course #57",
+      "url": "https://www.youtube.com/watch?v=FGN225TiXaE&list=PLQEaRBV9gAFsR15tNo2QLF9d2qc-c018p",
+      "watched": false,
+      "watchedAt": "",
+      "note": ""
+    }
+  ]
+}

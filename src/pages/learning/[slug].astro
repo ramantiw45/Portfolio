@@ -1,0 +1,467 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArrowIcon from '../../components/ArrowIcon.astro';
+import { SITE, withBase } from '../../data/site';
+import {
+  cleanVideoTitle,
+  formatShortDate,
+  getAllCourses,
+  getCourseStats,
+  type Course,
+} from '../../data/learning';
+
+export function getStaticPaths() {
+  return getAllCourses().map((course) => ({
+    params: { slug: course.slug },
+    props: { course },
+  }));
+}
+
+interface Props {
+  course: Course;
+}
+
+const { course } = Astro.props;
+const stats = getCourseStats(course);
+const orderedVideos = [...course.videos].sort((a, b) => a.number - b.number);
+---
+
+<BaseLayout
+  title={`${course.title} — Study Log — ${SITE.name}`}
+  description={`Study log and notes from ${course.title} (${course.channel}): ${stats.watched} of ${stats.total} lectures watched.`}
+  activePath=""
+>
+  <section class="course-hero">
+    <div class="crumbs">
+      <a class="uline" href={withBase('/learning/')}>
+        <span>All courses</span>
+      </a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span class="current">{course.slug}</span>
+    </div>
+
+    <div class="hero-top">
+      <div>
+        <h1>{course.title}</h1>
+        <p class="channel">
+          {course.channel}
+          {course.status === 'completed' && course.completedAt
+            ? ` · Completed ${formatShortDate(course.completedAt)}`
+            : course.lastUpdated
+              ? ` · Updated ${formatShortDate(course.lastUpdated)}`
+              : ''}
+        </p>
+      </div>
+      <div class="hero-actions">
+        <span class="pill">
+          {course.status === 'active' && <i class="dot" aria-hidden="true"></i>}
+          {course.status === 'completed' ? 'Completed' : 'In progress'}
+        </span>
+        <a
+          class="uline playlist-link"
+          href={course.playlistUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span>YouTube playlist</span>
+          <ArrowIcon name="up-right" size={10} />
+        </a>
+      </div>
+    </div>
+
+    <div class="progress-panel">
+      <div class="progress-stats tabular">
+        <span><strong>{stats.watched}</strong> / {stats.total} watched</span>
+        <span><strong>{stats.percent}%</strong> complete</span>
+        <span><strong>{stats.notes}</strong> {stats.notes === 1 ? 'written note' : 'written notes'}</span>
+      </div>
+      <div class="bar-track" aria-hidden="true">
+        <span class="bar-fill" style={`width: ${stats.percent}%;`}></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="videos-section" aria-label="Course lectures and notes">
+    <div class="filter-bar" role="group" aria-label="Filter lectures">
+      <button type="button" class="filter-btn is-active" data-filter="watched">
+        Watched ({stats.watched})
+      </button>
+      <button type="button" class="filter-btn" data-filter="notes">
+        With notes ({stats.notes})
+      </button>
+      <button type="button" class="filter-btn" data-filter="all">
+        All ({stats.total})
+      </button>
+    </div>
+
+    <p class="empty-msg" id="filter-empty" hidden>
+      No lectures have written notes yet — add one anytime with <code>npm run study -- note &lt;#&gt; "..."</code> or the Study Log issue form.
+    </p>
+
+    <div class="video-list" id="video-list">
+      {orderedVideos.map((video) => {
+        const hasNote = Boolean(video.note && video.note.trim());
+        const numLabel = String(video.number).padStart(2, '0');
+        return (
+          <article
+            class:list={['video-row', !video.watched && 'is-upcoming']}
+            data-watched={video.watched ? '1' : '0'}
+            data-has-note={hasNote ? '1' : '0'}
+          >
+            <div class="v-meta tabular">
+              <span class="v-num">#{numLabel}</span>
+              {video.watched ? (
+                <span class="v-state">Done</span>
+              ) : (
+                <span class="v-state upcoming">Next</span>
+              )}
+            </div>
+
+            <div class="v-main">
+              <a
+                class="v-title"
+                href={video.url}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {cleanVideoTitle(video.title)}
+              </a>
+              {video.watchedAt && (
+                <time class="v-date tabular" datetime={video.watchedAt}>
+                  Watched {formatShortDate(video.watchedAt)}
+                </time>
+              )}
+              {hasNote && <p class="v-note">{video.note}</p>}
+            </div>
+
+            <a
+              class="v-link"
+              href={video.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Watch lecture ${video.number} on YouTube`}
+            >
+              <span>Watch</span>
+              <ArrowIcon name="up-right" size={10} />
+            </a>
+          </article>
+        );
+      })}
+    </div>
+  </section>
+</BaseLayout>
+
+<script is:inline>
+  (() => {
+    const buttons = document.querySelectorAll('.filter-btn');
+    const rows = document.querySelectorAll('.video-row');
+    const emptyMsg = document.getElementById('filter-empty');
+    if (!buttons.length || !rows.length) return;
+
+    const applyFilter = (mode) => {
+      let visible = 0;
+      rows.forEach((row) => {
+        const watched = row.getAttribute('data-watched') === '1';
+        const hasNote = row.getAttribute('data-has-note') === '1';
+        const show =
+          mode === 'all' ||
+          (mode === 'watched' && watched) ||
+          (mode === 'notes' && hasNote);
+        row.hidden = !show;
+        if (show) visible += 1;
+      });
+      if (emptyMsg) emptyMsg.hidden = !(mode === 'notes' && visible === 0);
+      buttons.forEach((b) => b.classList.toggle('is-active', b.getAttribute('data-filter') === mode));
+    };
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => applyFilter(btn.getAttribute('data-filter') || 'watched'));
+    });
+
+    applyFilter('watched');
+  })();
+</script>
+
+<style>
+  .course-hero {
+    padding: 44px 0 32px;
+    border-bottom: 1px solid var(--hair);
+  }
+
+  .crumbs {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    margin-bottom: 20px;
+  }
+
+  .sep {
+    color: var(--faint);
+  }
+
+  .current {
+    color: var(--faint);
+  }
+
+  .hero-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px 28px;
+    flex-wrap: wrap;
+  }
+
+  h1 {
+    font-size: 32px;
+    line-height: 1.12;
+    letter-spacing: 0.002em;
+  }
+
+  .channel {
+    margin-top: 8px;
+    font-size: 14.5px;
+    color: var(--muted);
+  }
+
+  .hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding-top: 6px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .progress-panel {
+    margin-top: 26px;
+    padding: 16px 20px;
+    border: 1px solid var(--hair);
+    border-radius: var(--radius);
+    background: var(--panel);
+  }
+
+  .progress-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+
+  .progress-stats strong {
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .bar-track {
+    width: 100%;
+    height: 4px;
+    border-radius: 999px;
+    background: rgba(195, 208, 232, 0.12);
+    overflow: hidden;
+  }
+
+  .bar-fill {
+    display: block;
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, rgba(160, 180, 220, 0.65), var(--accent));
+  }
+
+  .videos-section {
+    padding: 28px 0 64px;
+  }
+
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+
+  .filter-btn {
+    padding: 7px 13px;
+    border-radius: 999px;
+    border: 1px solid var(--hair);
+    background: transparent;
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition:
+      color 0.2s var(--ease-out),
+      border-color 0.2s var(--ease-out),
+      background-color 0.2s var(--ease-out);
+  }
+
+  .filter-btn:hover {
+    color: var(--ink);
+    border-color: var(--hair-2);
+  }
+
+  .filter-btn.is-active {
+    color: var(--ink);
+    border-color: rgba(214, 222, 238, 0.36);
+    background: rgba(214, 222, 238, 0.1);
+  }
+
+  .empty-msg {
+    padding: 24px 0;
+    font-size: 14px;
+    color: var(--muted);
+    border-top: 1px solid var(--hair);
+    border-bottom: 1px solid var(--hair);
+  }
+
+  .empty-msg code {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--body);
+  }
+
+  .video-list {
+    border-top: 1px solid var(--hair);
+  }
+
+  .video-row {
+    display: grid;
+    grid-template-columns: 104px minmax(0, 1fr) auto;
+    gap: 18px;
+    align-items: start;
+    padding: 18px 12px;
+    margin: 0 -12px;
+    border-bottom: 1px solid var(--hair);
+    border-radius: 6px;
+    transition:
+      background-color 0.2s var(--ease-out),
+      border-color 0.2s var(--ease-out);
+  }
+
+  .video-row[hidden] {
+    display: none;
+  }
+
+  .video-row:hover {
+    background: rgba(195, 208, 232, 0.032);
+    border-bottom-color: var(--hair-2);
+  }
+
+  .video-row.is-upcoming {
+    opacity: 0.62;
+  }
+
+  .v-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-top: 3px;
+    font-family: var(--mono);
+    font-size: 11px;
+  }
+
+  .v-num {
+    color: var(--ink);
+  }
+
+  .v-state {
+    font-size: 9.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .v-state.upcoming {
+    color: var(--faint);
+  }
+
+  .v-main {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .v-title {
+    font-family: var(--serif);
+    font-size: 20px;
+    line-height: 1.28;
+    letter-spacing: 0.002em;
+    color: var(--ink);
+    transition: color 0.2s var(--ease-out);
+  }
+
+  .v-title:hover {
+    color: var(--white);
+  }
+
+  .v-date {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.06em;
+    color: var(--faint);
+  }
+
+  .v-note {
+    margin-top: 6px;
+    padding: 10px 14px;
+    border: 1px solid var(--hair);
+    background: rgba(195, 208, 232, 0.045);
+    border-radius: 8px;
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: var(--body);
+    max-width: 72ch;
+  }
+
+  .v-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding-top: 5px;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    white-space: nowrap;
+    transition: color 0.2s var(--ease-out);
+  }
+
+  .video-row:hover .v-link {
+    color: var(--ink);
+  }
+
+  @media (max-width: 640px) {
+    .course-hero {
+      padding: 32px 0 24px;
+    }
+
+    h1 {
+      font-size: 28px;
+    }
+
+    .video-row {
+      grid-template-columns: 1fr auto;
+      gap: 6px 12px;
+      padding: 16px 8px;
+      margin: 0 -8px;
+    }
+
+    .v-meta {
+      grid-column: 1 / -1;
+    }
+
+    .v-title {
+      font-size: 18.5px;
+    }
+  }
+</style>

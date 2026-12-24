@@ -1,0 +1,36 @@
+name: Log Study Progress
+description: Update the "Currently studying" section on your portfolio (safe, @ramantiw45 only).
+title: "[Study] "
+labels: ["study-log"]
+body:
+  - type: dropdown
+    id: action
+    attributes:
+      label: Action
+      options:
+        - log
+        - note
+        - complete
+    validations:
+      required: true
+
+  - type: input
+    id: course
+    attributes:
+      label: Course slug
+      description: Leave blank to use your active course (currently java-full-course-2026).
+      placeholder: java-full-course-2026
+
+  - type: input
+    id: video
+    attributes:
+      label: Video number
+      description: Required for "log" and "note" actions (e.g. 43).
+      placeholder: "43"
+
+  - type: textarea
+    id: note
+    attributes:
+      label: What I learned today (optional)
+      description: Leave empty if you just want to mark the video watched.
+      placeholder: Checked exceptions force callers to handle recovery explicitly...
