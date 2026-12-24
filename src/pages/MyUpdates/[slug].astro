@@ -24,7 +24,16 @@ interface Props {
 
 const { course } = Astro.props;
 const stats = getCourseStats(course);
-const orderedVideos = [...course.videos].sort((a, b) => a.number - b.number);
+const orderedVideos = [...course.videos].sort((a, b) => {
+  if (a.watched !== b.watched) return a.watched ? -1 : 1;
+  if (a.watched && b.watched) {
+    const ta = a.watchedAt ? new Date(a.watchedAt).getTime() : 0;
+    const tb = b.watchedAt ? new Date(b.watchedAt).getTime() : 0;
+    if (tb !== ta) return tb - ta;
+    return b.number - a.number;
+  }
+  return a.number - b.number;
+});
 ---
 
 <BaseLayout

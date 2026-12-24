@@ -76,6 +76,10 @@ const lastUpdatedLabel = `${now.toLocaleDateString('en-GB', {
       <span>{SITE.copyright}</span>
       <span class="foot-sep" aria-hidden="true">·</span>
       <span class="tabular">Last updated {lastUpdatedLabel}</span>
+      <span class="foot-visits" id="foot-visits" hidden>
+        <span class="foot-sep" aria-hidden="true">·</span>
+        <span class="tabular" id="foot-visits-text"></span>
+      </span>
     </span>
     <a class="uline back-top" href="#top">
       <span>Back to top</span>
@@ -83,6 +87,45 @@ const lastUpdatedLabel = `${now.toLocaleDateString('en-GB', {
     </a>
   </div>
 </footer>
+
+<script is:inline>
+  (() => {
+    const wrap = document.getElementById('foot-visits');
+    const text = document.getElementById('foot-visits-text');
+    if (!wrap || !text) return;
+
+    const SESSION_KEY = 'portfolio-visit-counted';
+    const BASE = 'https://abacus.jasoncameron.dev';
+    const NAMESPACE = 'ramantiw45-portfolio';
+    const KEY = 'visits';
+
+    let counted = false;
+    try {
+      counted = sessionStorage.getItem(SESSION_KEY) === '1';
+    } catch {}
+
+    const endpoint = counted
+      ? `${BASE}/get/${NAMESPACE}/${KEY}`
+      : `${BASE}/hit/${NAMESPACE}/${KEY}`;
+
+    fetch(endpoint)
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!data || typeof data.value !== 'number') return;
+        const n = data.value;
+        text.textContent = `${n.toLocaleString()} ${n === 1 ? 'visit' : 'visits'}`;
+        wrap.hidden = false;
+        if (!counted) {
+          try {
+            sessionStorage.setItem(SESSION_KEY, '1');
+          } catch {}
+        }
+      })
+      .catch(() => {
+        // Silently stay hidden if blocked or offline
+      });
+  })();
+</script>
 
 <style>
   .site-footer {
@@ -168,6 +211,16 @@ const lastUpdatedLabel = `${now.toLocaleDateString('en-GB', {
 
   .foot-sep {
     color: var(--faint);
+  }
+
+  .foot-visits {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .foot-visits[hidden] {
+    display: none;
   }
 
   .back-top {
