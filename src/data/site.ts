@@ -76,8 +76,8 @@ export const FACTS = [
   },
   {
     key: 'Focus',
-    value: 'Backend + infrastructure',
-    sub: 'Backend, APIs and AI systems',
+    value: 'Java Full Stack + cloud',
+    sub: 'Backend architecture & infrastructure',
   },
   {
     key: 'Open to',
@@ -209,9 +209,9 @@ export const PROJECTS: Project[] = [
 
 export const MEASURED_STATS = [
   { value: '$0.00', unit: '/ MO', label: 'Idle on AWS · DocSpecs' },
-  { value: '$0.05', unit: '/ 5 PAGES', label: '5 invoices from one PDF · DocSpecs' },
   { value: '0', unit: 'API KEYS', label: '4 open-weight lanes · Udhaar Book' },
   { value: '15 min', unit: '/ WEEK', label: 'Reclaimed · Sloth Ledger' },
+  { value: '0', unit: 'KEYS', label: '1 static page · Sill' },
 ] as const;
 
 export const WRITING: WritingEntry[] = [

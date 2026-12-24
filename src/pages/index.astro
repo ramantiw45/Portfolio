@@ -39,7 +39,7 @@ import {
   <section class="hero" aria-label="Introduction">
     <div class="avatar-frame">
       <img
-        src={withBase('/images/raman.png')}
+        src={withBase('/images/raman-avatar.jpg')}
         alt="Pixel-art portrait of Raman Tiwari under a starry night sky"
         width="124"
         height="124"
@@ -90,7 +90,25 @@ import {
             <dd class="fact-val">{fact.value}</dd>
             <dd class="fact-sub">
               {'href' in fact && fact.href ? (
-                <a class="uline" href={fact.href}>{fact.sub}</a>
+                <span class="email-row">
+                  <a class="uline" href={fact.href}>{fact.sub}</a>
+                  <button
+                    type="button"
+                    class="copy-btn"
+                    data-copy-email={fact.sub}
+                    aria-label={`Copy ${fact.sub}`}
+                    title="Copy email address"
+                  >
+                    <svg class="icon-copy" width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <rect x="5.5" y="5.5" width="7.5" height="7.5" rx="1.6" stroke="currentColor" stroke-width="1.3" />
+                      <path d="M10.5 5.5V4.2A1.7 1.7 0 0 0 8.8 2.5H4.2A1.7 1.7 0 0 0 2.5 4.2v4.6a1.7 1.7 0 0 0 1.7 1.7h1.3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" />
+                    </svg>
+                    <svg class="icon-check" width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <path d="M3.2 8.4L6.4 11.6L12.8 4.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                    <span class="copy-label">Copy</span>
+                  </button>
+                </span>
               ) : (
                 fact.sub
               )}
@@ -314,6 +332,42 @@ import {
   </section>
 </BaseLayout>
 
+<script is:inline>
+  (() => {
+    document.querySelectorAll('[data-copy-email]').forEach((btn) => {
+      let timer = 0;
+      const label = btn.querySelector('.copy-label');
+      btn.addEventListener('click', async () => {
+        const email = btn.getAttribute('data-copy-email') || '';
+        if (!email) return;
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(email);
+          } else {
+            const ta = document.createElement('textarea');
+            ta.value = email;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            ta.remove();
+          }
+          btn.classList.add('is-copied');
+          if (label) label.textContent = 'Copied';
+          window.clearTimeout(timer);
+          timer = window.setTimeout(() => {
+            btn.classList.remove('is-copied');
+            if (label) label.textContent = 'Copy';
+          }, 1800);
+        } catch {
+          if (label) label.textContent = 'Failed';
+        }
+      });
+    });
+  })();
+</script>
+
 <style>
   /* Calm centered hero opener */
   .hero {
@@ -325,17 +379,17 @@ import {
   }
 
   .avatar-frame {
-    width: 124px;
-    height: 124px;
-    border-radius: 20px;
-    border: 1px solid rgba(195, 208, 232, 0.22);
+    width: 128px;
+    height: 128px;
+    border-radius: 50%;
+    border: 1px solid rgba(195, 208, 232, 0.24);
     background: #0b0e17;
     overflow: hidden;
     margin-bottom: 24px;
     position: relative;
     box-shadow:
       0 18px 44px rgba(2, 4, 10, 0.68),
-      0 0 0 4px rgba(185, 200, 232, 0.03);
+      0 0 0 5px rgba(185, 200, 232, 0.035);
     transition:
       border-color 0.28s var(--ease-out),
       transform 0.34s var(--ease-out);
@@ -359,9 +413,6 @@ import {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: center 22%;
-    transform: scale(1.16);
-    transform-origin: 48% 36%;
     display: block;
   }
 
@@ -503,6 +554,58 @@ import {
     font-size: 12.5px;
     line-height: 1.5;
     color: var(--muted);
+  }
+
+  .email-row {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .copy-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 7px;
+    border-radius: 6px;
+    border: 1px solid var(--hair);
+    background: rgba(14, 18, 28, 0.72);
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 9.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    line-height: 1;
+    cursor: pointer;
+    transition:
+      color 0.2s var(--ease-out),
+      border-color 0.2s var(--ease-out),
+      background-color 0.2s var(--ease-out);
+  }
+
+  .copy-btn:hover {
+    color: var(--ink);
+    border-color: var(--hair-2);
+    background: var(--panel-2);
+  }
+
+  .copy-btn .icon-check {
+    display: none;
+  }
+
+  .copy-btn.is-copied {
+    color: var(--ink);
+    border-color: rgba(214, 222, 238, 0.42);
+    background: rgba(214, 222, 238, 0.12);
+  }
+
+  .copy-btn.is-copied .icon-copy {
+    display: none;
+  }
+
+  .copy-btn.is-copied .icon-check {
+    display: block;
   }
 
   .about-copy {
@@ -957,9 +1060,9 @@ import {
     }
 
     .avatar-frame {
-      width: 108px;
-      height: 108px;
-      border-radius: 18px;
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
       margin-bottom: 20px;
     }
 

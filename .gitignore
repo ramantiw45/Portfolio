@@ -26,3 +26,5 @@ STAGES.md
 HANDOFF.md
 PRODUCT.md
 public/images/PUT-PORTRAIT-HERE.txt
+# Master full-res portrait kept locally; site ships optimized raman-avatar.jpg
+public/images/raman.png

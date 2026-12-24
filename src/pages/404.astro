@@ -1,0 +1,99 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ArrowIcon from '../components/ArrowIcon.astro';
+import { SITE, withBase } from '../data/site';
+---
+
+<BaseLayout
+  title={`404 — ${SITE.name}`}
+  description="This page could not be found."
+  activePath=""
+>
+  <section class="not-found" aria-labelledby="not-found-heading">
+    <p class="code mono tabular">404</p>
+    <h1 id="not-found-heading">Nothing on this horizon.</h1>
+    <p class="note">The page you asked for isn't here or may have moved.</p>
+    <div class="links">
+      <a class="home-pill" href={withBase('/')}>
+        <span>Back to About</span>
+        <ArrowIcon name="right" size={10} />
+      </a>
+      <a class="uline" href={withBase('/work/')}>
+        <span>Work</span>
+        <ArrowIcon name="right" size={10} />
+      </a>
+      <a class="uline" href={withBase('/writing/')}>
+        <span>Writing</span>
+        <ArrowIcon name="right" size={10} />
+      </a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .not-found {
+    min-height: min(62vh, 520px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 64px 0;
+  }
+
+  .code {
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    color: var(--faint);
+    margin-bottom: 12px;
+  }
+
+  h1 {
+    font-size: 32px;
+    line-height: 1.12;
+    letter-spacing: 0.002em;
+    color: var(--ink);
+  }
+
+  .note {
+    margin-top: 10px;
+    font-size: 14.5px;
+    color: var(--muted);
+    max-width: 48ch;
+  }
+
+  .links {
+    margin-top: 26px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 16px 22px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .home-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8.5px 16px;
+    border-radius: 999px;
+    border: 1px solid rgba(214, 222, 238, 0.36);
+    background: rgba(214, 222, 238, 0.1);
+    color: var(--ink);
+    line-height: 1;
+    transition:
+      background-color 0.2s var(--ease-out),
+      border-color 0.2s var(--ease-out),
+      color 0.2s var(--ease-out);
+  }
+
+  .home-pill:hover {
+    background: rgba(235, 241, 255, 0.18);
+    border-color: rgba(235, 241, 255, 0.65);
+    color: var(--white);
+  }
+</style>

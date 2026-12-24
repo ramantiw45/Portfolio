@@ -81,7 +81,9 @@ npm run preview
 ├── .github/workflows/deploy.yml   # GitHub Actions Pages deployment
 ├── public/
 │   ├── favicon.svg
-│   └── images/raman.png           # Starry pixel-art portrait
+│   └── images/
+│       ├── og.png                 # 1200×630 Open Graph / social preview card
+│       └── raman-avatar.jpg       # Optimized 384×384 portrait (~28 KB)
 ├── src/
 │   ├── components/
 │   │   ├── ArrowIcon.astro        # Shared crisp SVG arrows
@@ -94,6 +96,7 @@ npm run preview
 │   ├── data/site.ts               # Single source of truth for copy, links, projects, writing
 │   ├── layouts/BaseLayout.astro   # HTML shell, sky/ridges, scroll & click micro-interactions
 │   ├── pages/
+│   │   ├── 404.astro              # Custom Night Cairn 404 page
 │   │   ├── index.astro            # Home = About landing
 │   │   ├── work/index.astro       # Expanded projects view
 │   │   └── writing/index.astro    # DEV writing archive
