@@ -88,6 +88,7 @@ npm run preview
 │   │   ├── Footer.astro           # Shared 3-column footer (Site / Elsewhere / Direct)
 │   │   ├── Header.astro           # Shared header & active nav
 │   │   ├── ProjectCard.astro      # Equal-weight project cards (/work/)
+│   │   ├── SayHiModal.astro       # In-page message card wired to FormSubmit
 │   │   └── SkillIcon.astro        # Inline colored SVG logos (22 tools)
 │   ├── data/site.ts               # Single source of truth for copy, links, projects, writing
 │   ├── layouts/BaseLayout.astro   # HTML shell, sky/ridges, scroll & click micro-interactions

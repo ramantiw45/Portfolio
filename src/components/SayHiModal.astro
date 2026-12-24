@@ -1,0 +1,517 @@
+---
+import { SITE } from '../data/site';
+---
+
+<dialog
+  class="say-hi-dialog"
+  id="say-hi-dialog"
+  aria-labelledby="say-hi-title"
+  aria-describedby="say-hi-desc"
+>
+  <div class="modal-card">
+    <div class="modal-head">
+      <div>
+        <h2 id="say-hi-title">Say hi</h2>
+        <p id="say-hi-desc">
+          Sends straight to <span class="mono-inline">{SITE.email}</span>.
+        </p>
+      </div>
+      <button
+        type="button"
+        class="modal-close"
+        id="say-hi-close"
+        aria-label="Close message card"
+      >
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+          <path
+            d="M3 3L11 11M11 3L3 11"
+            stroke="currentColor"
+            stroke-width="1.4"
+            stroke-linecap="round"
+          />
+        </svg>
+      </button>
+    </div>
+
+    <form
+      class="modal-form"
+      id="say-hi-form"
+      action={`https://formsubmit.co/ajax/${SITE.email}`}
+      method="POST"
+      novalidate
+    >
+      <input type="hidden" name="_subject" value="New message from Raman Tiwari's portfolio" />
+      <input type="hidden" name="_template" value="table" />
+      <input type="hidden" name="_captcha" value="false" />
+      <input type="text" name="_honey" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+      <div class="field">
+        <label for="say-hi-email">Your email</label>
+        <input
+          id="say-hi-email"
+          name="email"
+          type="email"
+          required
+          autocomplete="email"
+          placeholder="you@example.com"
+        />
+      </div>
+
+      <div class="field">
+        <label for="say-hi-message">Message</label>
+        <textarea
+          id="say-hi-message"
+          name="message"
+          rows="4"
+          required
+          placeholder="What are you building or thinking about?"
+        ></textarea>
+      </div>
+
+      <p class="form-status" id="say-hi-status" role="status" aria-live="polite"></p>
+
+      <div class="modal-actions">
+        <button type="button" class="btn-ghost" id="say-hi-cancel">Cancel</button>
+        <button type="submit" class="btn-send" id="say-hi-submit">
+          <span class="btn-label">Send message</span>
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+            <path
+              d="M2.25 6H9.75M6.75 3L9.75 6L6.75 9"
+              stroke="currentColor"
+              stroke-width="1.3"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </button>
+      </div>
+    </form>
+
+    <div class="modal-success" id="say-hi-success" hidden>
+      <div class="success-dot" aria-hidden="true"></div>
+      <h3>Message sent.</h3>
+      <p id="say-hi-success-copy">Thanks for reaching out — I'll get back to you soon.</p>
+      <button type="button" class="btn-send" id="say-hi-done">Done</button>
+    </div>
+  </div>
+</dialog>
+
+<script is:inline>
+  (() => {
+    const dialog = document.getElementById('say-hi-dialog');
+    const form = document.getElementById('say-hi-form');
+    const successView = document.getElementById('say-hi-success');
+    const successCopy = document.getElementById('say-hi-success-copy');
+    const emailInput = document.getElementById('say-hi-email');
+    const messageInput = document.getElementById('say-hi-message');
+    const statusEl = document.getElementById('say-hi-status');
+    const submitBtn = document.getElementById('say-hi-submit');
+    const submitLabel = submitBtn ? submitBtn.querySelector('.btn-label') : null;
+    const closeBtn = document.getElementById('say-hi-close');
+    const cancelBtn = document.getElementById('say-hi-cancel');
+    const doneBtn = document.getElementById('say-hi-done');
+
+    if (!dialog || !form || !emailInput || !messageInput || !statusEl || !submitBtn) return;
+
+    let lastTrigger = null;
+
+    const resetState = () => {
+      form.hidden = false;
+      successView.hidden = true;
+      statusEl.textContent = '';
+      statusEl.className = 'form-status';
+      submitBtn.disabled = false;
+      if (submitLabel) submitLabel.textContent = 'Send message';
+    };
+
+    const openDialog = (trigger) => {
+      lastTrigger = trigger || null;
+      resetState();
+      if (typeof dialog.showModal === 'function') {
+        dialog.showModal();
+      } else {
+        dialog.setAttribute('open', '');
+      }
+      window.setTimeout(() => emailInput.focus(), 40);
+    };
+
+    const closeDialog = () => {
+      if (typeof dialog.close === 'function' && dialog.open) {
+        dialog.close();
+      } else {
+        dialog.removeAttribute('open');
+      }
+      if (lastTrigger && typeof lastTrigger.focus === 'function') {
+        lastTrigger.focus();
+      }
+    };
+
+    document.querySelectorAll('[data-open-say-hi]').forEach((btn) => {
+      btn.addEventListener('click', () => openDialog(btn));
+    });
+
+    if (closeBtn) closeBtn.addEventListener('click', closeDialog);
+    if (cancelBtn) cancelBtn.addEventListener('click', closeDialog);
+    if (doneBtn) doneBtn.addEventListener('click', closeDialog);
+
+    // Close when clicking the backdrop outside the card
+    dialog.addEventListener('click', (e) => {
+      if (e.target === dialog) closeDialog();
+    });
+
+    dialog.addEventListener('close', () => {
+      if (lastTrigger && typeof lastTrigger.focus === 'function') {
+        lastTrigger.focus();
+      }
+    });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = emailInput.value.trim();
+      const message = messageInput.value.trim();
+      const honey = form.querySelector('input[name="_honey"]');
+      if (honey && honey.value) return;
+
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        statusEl.textContent = 'Please enter a valid email address.';
+        statusEl.className = 'form-status is-error';
+        emailInput.focus();
+        return;
+      }
+
+      if (!message) {
+        statusEl.textContent = 'Please write a short message before sending.';
+        statusEl.className = 'form-status is-error';
+        messageInput.focus();
+        return;
+      }
+
+      submitBtn.disabled = true;
+      if (submitLabel) submitLabel.textContent = 'Sending…';
+      statusEl.textContent = '';
+      statusEl.className = 'form-status';
+
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify({
+            email,
+            message,
+            _replyto: email,
+            _subject: "New message from Raman Tiwari's portfolio",
+            _template: 'table',
+            _captcha: 'false',
+          }),
+        });
+
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || data.success === 'false' || data.success === false) {
+          throw new Error(data.message || 'Could not send message right now.');
+        }
+
+        form.reset();
+        form.hidden = true;
+        if (successCopy) {
+          successCopy.textContent = `Thanks for reaching out — I'll reply to ${email} soon.`;
+        }
+        successView.hidden = false;
+        if (doneBtn) doneBtn.focus();
+      } catch (err) {
+        const reason = err && err.message ? err.message : 'Something went wrong.';
+        statusEl.textContent = `${reason} You can also email work.ramantiwari@gmail.com directly.`;
+        statusEl.className = 'form-status is-error';
+        submitBtn.disabled = false;
+        if (submitLabel) submitLabel.textContent = 'Send message';
+      }
+    });
+  })();
+</script>
+
+<style>
+  .say-hi-dialog {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--ink);
+    width: min(440px, calc(100vw - 32px));
+    max-width: none;
+    overflow: visible;
+  }
+
+  .say-hi-dialog::backdrop {
+    background: rgba(4, 6, 12, 0.72);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+
+  .say-hi-dialog[open] .modal-card {
+    animation: modal-in 0.28s var(--ease-out) both;
+  }
+
+  @keyframes modal-in {
+    from {
+      opacity: 0;
+      transform: translateY(10px) scale(0.98);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  .modal-card {
+    border: 1px solid var(--hair-2);
+    border-radius: 16px;
+    background: linear-gradient(180deg, rgba(16, 21, 34, 0.98) 0%, rgba(11, 15, 24, 0.98) 100%);
+    padding: 24px 26px 22px;
+    box-shadow:
+      0 24px 64px rgba(2, 4, 10, 0.75),
+      0 0 0 1px rgba(214, 222, 238, 0.04);
+  }
+
+  .modal-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+
+  .modal-head h2 {
+    font-family: var(--serif);
+    font-size: 28px;
+    line-height: 1.08;
+    letter-spacing: 0.002em;
+    color: var(--ink);
+  }
+
+  .modal-head p {
+    margin-top: 5px;
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--muted);
+  }
+
+  .mono-inline {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--body);
+  }
+
+  .modal-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    border: 1px solid var(--hair);
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    flex: none;
+    transition:
+      color 0.2s var(--ease-out),
+      border-color 0.2s var(--ease-out),
+      background-color 0.2s var(--ease-out);
+  }
+
+  .modal-close:hover {
+    color: var(--ink);
+    border-color: var(--hair-2);
+    background: var(--tint);
+  }
+
+  .modal-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .hp-field {
+    display: none;
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .field label {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .field input,
+  .field textarea {
+    width: 100%;
+    border: 1px solid var(--hair-2);
+    border-radius: 10px;
+    background: rgba(7, 10, 18, 0.72);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 14px;
+    line-height: 1.5;
+    padding: 10px 12px;
+    outline: none;
+    transition:
+      border-color 0.2s var(--ease-out),
+      background-color 0.2s var(--ease-out),
+      box-shadow 0.2s var(--ease-out);
+  }
+
+  .field textarea {
+    resize: vertical;
+    min-height: 104px;
+  }
+
+  .field input::placeholder,
+  .field textarea::placeholder {
+    color: var(--faint);
+  }
+
+  .field input:focus,
+  .field textarea:focus {
+    border-color: rgba(214, 222, 238, 0.56);
+    background: rgba(9, 13, 22, 0.9);
+    box-shadow: 0 0 0 3px rgba(214, 222, 238, 0.08);
+  }
+
+  .form-status {
+    min-height: 0;
+    font-size: 12.5px;
+    line-height: 1.45;
+    color: var(--muted);
+  }
+
+  .form-status:empty {
+    display: none;
+  }
+
+  .form-status.is-error {
+    color: #e8b4b4;
+  }
+
+  .modal-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 2px;
+  }
+
+  .btn-ghost {
+    padding: 9px 14px;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: color 0.2s var(--ease-out);
+  }
+
+  .btn-ghost:hover {
+    color: var(--ink);
+  }
+
+  .btn-send {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9.5px 17px;
+    border-radius: 999px;
+    border: 1px solid rgba(214, 222, 238, 0.42);
+    background: rgba(214, 222, 238, 0.14);
+    color: var(--ink);
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    line-height: 1;
+    cursor: pointer;
+    transition:
+      background-color 0.2s var(--ease-out),
+      border-color 0.2s var(--ease-out),
+      color 0.2s var(--ease-out),
+      transform 0.2s var(--ease-out);
+  }
+
+  .btn-send:hover:not(:disabled) {
+    background: rgba(235, 241, 255, 0.22);
+    border-color: rgba(235, 241, 255, 0.7);
+    color: var(--white);
+    transform: translateY(-1px);
+  }
+
+  .btn-send:disabled {
+    opacity: 0.65;
+    cursor: wait;
+  }
+
+  .modal-success {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 8px 0 4px;
+  }
+
+  .modal-success[hidden] {
+    display: none;
+  }
+
+  .success-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    margin-bottom: 2px;
+  }
+
+  .modal-success h3 {
+    font-family: var(--serif);
+    font-size: 25px;
+    line-height: 1.1;
+    color: var(--ink);
+  }
+
+  .modal-success p {
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--body);
+    margin-bottom: 8px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .say-hi-dialog[open] .modal-card {
+      animation: none;
+    }
+
+    .modal-close,
+    .field input,
+    .field textarea,
+    .btn-ghost,
+    .btn-send {
+      transition: none;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .modal-card {
+      padding: 20px 18px 18px;
+    }
+  }
+</style>

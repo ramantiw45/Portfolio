@@ -51,10 +51,18 @@ import {
     <h1>{SITE.headline}</h1>
     <p class="hero-intro">{SITE.aboutParagraphs[0]}</p>
     <div class="hero-actions">
-      <a class="say-hi-btn" href={SITE.sayHiHref}>
+      <button type="button" class="say-hi-btn" data-open-say-hi>
         <span>Say hi</span>
-        <ArrowIcon name="up-right" size={11} />
-      </a>
+        <svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+          <path
+            d="M1.75 3.25h8.5v5.5h-8.5zM1.75 3.5L6 6.75l4.25-3.25"
+            stroke="currentColor"
+            stroke-width="1.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </button>
       <div class="hero-links">
         <a class="uline" href={SITE.githubUrl} target="_blank" rel="noopener noreferrer">
           <span>GitHub</span>
@@ -278,10 +286,18 @@ import {
       <p>Open to roles and collaborations.</p>
     </div>
     <div class="contact-links">
-      <a class="say-hi-btn say-hi-compact" href={SITE.sayHiHref}>
+      <button type="button" class="say-hi-btn say-hi-compact" data-open-say-hi>
         <span>Say hi</span>
-        <ArrowIcon name="up-right" size={10} />
-      </a>
+        <svg width="10" height="10" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+          <path
+            d="M1.75 3.25h8.5v5.5h-8.5zM1.75 3.5L6 6.75l4.25-3.25"
+            stroke="currentColor"
+            stroke-width="1.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </button>
       <a class="uline" href={SITE.xUrl} target="_blank" rel="noopener noreferrer">
         <span>X @ramantiw45</span>
         <ArrowIcon name="up-right" size={10} />
@@ -389,6 +405,7 @@ import {
     letter-spacing: 0.08em;
     text-transform: uppercase;
     line-height: 1;
+    cursor: pointer;
     transition:
       background-color 0.22s var(--ease-out),
       border-color 0.22s var(--ease-out),
