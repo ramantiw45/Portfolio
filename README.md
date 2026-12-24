@@ -45,7 +45,7 @@ All four projects carry equal visual weight and link directly to both their live
 - **Framework:** [Astro](https://astro.build/) v5 (`output: 'static'`, `base: '/Portfolio/'`)
 - **Typography (self-hosted via `@fontsource`):** `Instrument Serif`, `DM Sans`, `IBM Plex Mono`
 - **Icons:** Inline SVGs — 19 logos from `simple-icons` (dev dependency) + 6 custom colored vector marks (AWS, Azure, SQL, VS Code, Groq, Antigravity)
-- **Visual & audio language (`Night Cairn`):** Deep blue-black sky gradient leaning toward black (`#07090f` → `#0c101a` → `#111726`), twinkling starfield, layered distant ridges with horizon mist, translucent hairline panels, dual opposite-direction marquees (`25` tools), scroll progress hairline, scroll reveals, subtle starlight click ripples, and synthesized Web Audio calm night-piano ambient music (on by default, toggleable in the header) + always-on warm click chimes.
+- **Visual & audio language (`Night Cairn`):** Deep blue-black sky gradient leaning toward black (`#07090f` → `#0c101a` → `#111726`), twinkling starfield, layered distant ridges with horizon mist, translucent hairline panels, dual opposite-direction marquees (`25` tools), scroll progress hairline, scroll reveals, subtle starlight click ripples, and a delicate Web Audio click chime (zero external audio files).
 - **Accessibility & performance:** WCAG AA contrast, semantic HTML, keyboard focus outlines, skip link, full `prefers-reduced-motion: reduce` support, zero runtime font/icon CDN calls, zero third-party trackers.
 
 See [DESIGN.md](./DESIGN.md) for the complete color, type, and layout specification.
@@ -90,7 +90,7 @@ npm run preview
 │   │   ├── ProjectCard.astro      # Equal-weight project cards (/work/)
 │   │   ├── SayHiModal.astro       # In-page message card wired to FormSubmit
 │   │   ├── SkillIcon.astro        # Inline colored SVG logos (25 tools)
-│   │   └── SoundControl.astro     # Web Audio night ambient sound & click chimes
+│   │   └── SoundControl.astro     # Subtle Web Audio click chime
 │   ├── data/site.ts               # Single source of truth for copy, links, projects, writing
 │   ├── layouts/BaseLayout.astro   # HTML shell, sky/ridges, scroll & click micro-interactions
 │   ├── pages/

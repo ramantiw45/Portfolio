@@ -1,53 +1,9 @@
-<button
-  type="button"
-  class="sound-toggle is-on"
-  id="sound-toggle"
-  aria-pressed="true"
-  aria-label="Mute background music"
-  title="Toggle calm background music (click sounds stay on)"
->
-  <span class="eq" aria-hidden="true">
-    <i class="bar b1"></i>
-    <i class="bar b2"></i>
-    <i class="bar b3"></i>
-  </span>
-  <span class="sound-label" id="sound-label">Music</span>
-</button>
-
 <script is:inline>
   (() => {
-    const btn = document.getElementById('sound-toggle');
-    const label = document.getElementById('sound-label');
-    if (!btn || !label) return;
-
-    const STORAGE_KEY = 'portfolio-music-muted';
     let ctx = null;
-    let musicBus = null;
-    let echoInput = null;
-    let clickBus = null;
-    let initialized = false;
-    let noteTimer = 0;
-    let musicEnabled = true;
+    let lastIndex = -1;
 
-    try {
-      if (localStorage.getItem(STORAGE_KEY) === '1') {
-        musicEnabled = false;
-      }
-    } catch {}
-
-    // Peaceful D-major / B-minor pentatonic scale (warm night piano feel, zero harshness)
-    const AMBIENT_NOTES = [
-      220.0, // A3
-      246.94, // B3
-      293.66, // D4
-      329.63, // E4
-      369.99, // F#4
-      440.0, // A4
-      493.88, // B4
-      587.33, // D5
-    ];
-
-    // Gentle warm tactile chime notes for every click (always on)
+    // Gentle warm pentatonic starlight tones for subtle click feedback
     const CLICK_NOTES = [
       523.25, // C5
       587.33, // D5
@@ -56,150 +12,32 @@
       880.0, // A5
     ];
 
-    let lastAmbientIndex = -1;
-    let lastClickIndex = -1;
-
-    const ensureAudio = () => {
-      if (initialized) return true;
+    const ensureContext = () => {
+      if (ctx) return ctx;
       const AudioCtx = window.AudioContext || window.webkitAudioContext;
-      if (!AudioCtx) return false;
-
+      if (!AudioCtx) return null;
       ctx = new AudioCtx();
-
-      // Separate bus for background music so muting it never affects click chimes
-      musicBus = ctx.createGain();
-      musicBus.gain.value = musicEnabled ? 1 : 0;
-
-      // Soft warm master filter on the ambient music bus
-      const musicLP = ctx.createBiquadFilter();
-      musicLP.type = 'lowpass';
-      musicLP.frequency.value = 1450;
-      musicLP.Q.value = 0.4;
-
-      // Gentle reverb-like feedback echo bus for spacious calm tails
-      echoInput = ctx.createGain();
-      echoInput.gain.value = 0.52;
-
-      const delayL = ctx.createDelay(1.5);
-      delayL.delayTime.value = 0.46;
-
-      const delayR = ctx.createDelay(1.5);
-      delayR.delayTime.value = 0.71;
-
-      const echoFilter = ctx.createBiquadFilter();
-      echoFilter.type = 'lowpass';
-      echoFilter.frequency.value = 1050;
-
-      const fbL = ctx.createGain();
-      fbL.gain.value = 0.38;
-
-      const fbR = ctx.createGain();
-      fbR.gain.value = 0.32;
-
-      echoInput.connect(delayL);
-      delayL.connect(echoFilter);
-      echoFilter.connect(fbL);
-      fbL.connect(delayR);
-      delayR.connect(fbR);
-      fbR.connect(delayL);
-
-      delayL.connect(musicLP);
-      delayR.connect(musicLP);
-      musicLP.connect(musicBus);
-      musicBus.connect(ctx.destination);
-
-      // Dedicated bus for always-on click chimes (crisp & gently lifted volume)
-      clickBus = ctx.createGain();
-      clickBus.gain.value = 1;
-      clickBus.connect(ctx.destination);
-
-      initialized = true;
-      return true;
-    };
-
-    const pickDifferent = (arr, last) => {
-      if (arr.length <= 1) return 0;
-      let next = Math.floor(Math.random() * arr.length);
-      if (next === last) next = (next + 1) % arr.length;
-      return next;
-    };
-
-    const playAmbientNote = () => {
-      if (!ctx || !musicEnabled || ctx.state !== 'running') return;
-      const now = ctx.currentTime;
-
-      const idx = pickDifferent(AMBIENT_NOTES, lastAmbientIndex);
-      lastAmbientIndex = idx;
-      const freq = AMBIENT_NOTES[idx];
-
-      // Felt-piano style soft sine + subtle warm octave shimmer
-      const mainOsc = ctx.createOscillator();
-      const bodyOsc = ctx.createOscillator();
-      const bodyGain = ctx.createGain();
-      const env = ctx.createGain();
-
-      mainOsc.type = 'sine';
-      mainOsc.frequency.setValueAtTime(freq, now);
-
-      bodyOsc.type = 'sine';
-      bodyOsc.frequency.setValueAtTime(freq * 2, now);
-      bodyGain.gain.value = 0.08;
-
-      const peak = 0.055 + Math.random() * 0.025;
-      const duration = 3.6 + Math.random() * 1.4;
-
-      env.gain.setValueAtTime(0.0001, now);
-      env.gain.linearRampToValueAtTime(peak, now + 0.22);
-      env.gain.exponentialRampToValueAtTime(0.0001, now + duration);
-
-      mainOsc.connect(env);
-      bodyOsc.connect(bodyGain);
-      bodyGain.connect(env);
-
-      // Send gently to both dry music bus and spacious echo bus
-      env.connect(musicBus);
-      env.connect(echoInput);
-
-      mainOsc.start(now);
-      bodyOsc.start(now);
-      mainOsc.stop(now + duration + 0.1);
-      bodyOsc.stop(now + duration + 0.1);
-    };
-
-    const scheduleNextNote = (initialDelay) => {
-      window.clearTimeout(noteTimer);
-      if (!musicEnabled) return;
-      const wait = typeof initialDelay === 'number' ? initialDelay : 2400 + Math.random() * 1900;
-      noteTimer = window.setTimeout(() => {
-        if (musicEnabled && ctx && ctx.state === 'running') {
-          playAmbientNote();
-          // Occasionally play a soft companion harmonic note for warmth
-          if (Math.random() < 0.35) {
-            window.setTimeout(() => {
-              if (musicEnabled && ctx && ctx.state === 'running') playAmbientNote();
-            }, 620 + Math.random() * 480);
-          }
-        }
-        scheduleNextNote();
-      }, wait);
+      return ctx;
     };
 
     const playClickChime = () => {
-      if (!ensureAudio()) return;
-      if (ctx.state === 'suspended') {
-        ctx.resume().catch(() => {});
+      const audio = ensureContext();
+      if (!audio) return;
+      if (audio.state === 'suspended') {
+        audio.resume().catch(() => {});
       }
 
-      const now = ctx.currentTime;
-      const idx = pickDifferent(CLICK_NOTES, lastClickIndex);
-      lastClickIndex = idx;
-      const freq = CLICK_NOTES[idx];
+      const now = audio.currentTime;
+      let next = Math.floor(Math.random() * CLICK_NOTES.length);
+      if (next === lastIndex) next = (next + 1) % CLICK_NOTES.length;
+      lastIndex = next;
+      const freq = CLICK_NOTES[next];
 
-      const osc = ctx.createOscillator();
-      const harmonic = ctx.createOscillator();
-      const hGain = ctx.createGain();
-      const filter = ctx.createBiquadFilter();
-      const env = ctx.createGain();
+      const osc = audio.createOscillator();
+      const harmonic = audio.createOscillator();
+      const hGain = audio.createGain();
+      const filter = audio.createBiquadFilter();
+      const env = audio.createGain();
 
       osc.type = 'sine';
       osc.frequency.setValueAtTime(freq, now);
@@ -211,7 +49,6 @@
       filter.type = 'lowpass';
       filter.frequency.setValueAtTime(2200, now);
 
-      // Clearly audible, warm, gentle tactile click volume
       env.gain.setValueAtTime(0.0001, now);
       env.gain.linearRampToValueAtTime(0.11, now + 0.01);
       env.gain.exponentialRampToValueAtTime(0.0001, now + 0.26);
@@ -220,7 +57,7 @@
       harmonic.connect(hGain);
       hGain.connect(filter);
       filter.connect(env);
-      env.connect(clickBus);
+      env.connect(audio.destination);
 
       osc.start(now);
       harmonic.start(now);
@@ -228,203 +65,13 @@
       harmonic.stop(now + 0.3);
     };
 
-    const setUI = (on) => {
-      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
-      btn.setAttribute('aria-label', on ? 'Mute background music' : 'Play background music');
-      btn.classList.toggle('is-on', on);
-      label.textContent = on ? 'Music' : 'Muted';
-    };
-
-    const startMusic = () => {
-      if (!ensureAudio()) return;
-      musicEnabled = true;
-      setUI(true);
-      try {
-        localStorage.setItem(STORAGE_KEY, '0');
-      } catch {}
-
-      const beginFade = () => {
-        if (!ctx || !musicBus) return;
-        const now = ctx.currentTime;
-        musicBus.gain.cancelScheduledValues(now);
-        musicBus.gain.setValueAtTime(musicBus.gain.value, now);
-        musicBus.gain.linearRampToValueAtTime(1, now + 0.9);
-        playAmbientNote();
-        scheduleNextNote(1800);
-      };
-
-      if (ctx.state === 'suspended') {
-        ctx.resume().then(beginFade).catch(() => {});
-      } else {
-        beginFade();
-      }
-    };
-
-    const stopMusic = () => {
-      musicEnabled = false;
-      setUI(false);
-      window.clearTimeout(noteTimer);
-      try {
-        localStorage.setItem(STORAGE_KEY, '1');
-      } catch {}
-      if (ctx && musicBus) {
-        const now = ctx.currentTime;
-        musicBus.gain.cancelScheduledValues(now);
-        musicBus.gain.setValueAtTime(musicBus.gain.value, now);
-        musicBus.gain.linearRampToValueAtTime(0, now + 0.5);
-      }
-    };
-
-    // Sync initial button UI immediately
-    setUI(musicEnabled);
-
-    // Attempt gentle autoplay when music is enabled by default
-    if (musicEnabled) {
-      if (ensureAudio()) {
-        if (ctx.state === 'running') {
-          scheduleNextNote(900);
-        } else {
-          // Browsers block autoplay until first interaction; unlock cleanly on first gesture
-          const unlock = (e) => {
-            if (!ctx || !musicEnabled || (e.type === 'pointerdown' && btn.contains(e.target))) return;
-            ctx.resume().then(() => {
-              if (musicEnabled) {
-                playAmbientNote();
-                scheduleNextNote(2300);
-              }
-            }).catch(() => {});
-          };
-          document.addEventListener('pointerdown', unlock, { once: true, passive: true });
-          document.addEventListener('keydown', unlock, { once: true });
-        }
-      }
-    }
-
-    // Header button toggles background music only (click sound always stays on)
-    btn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      playClickChime();
-      if (musicEnabled) stopMusic();
-      else startMusic();
-    });
-
-    // Always play tactile click chime on left clicks anywhere on the site
     document.addEventListener(
       'pointerdown',
       (e) => {
         if (e.button !== 0) return;
-        if (btn.contains(e.target)) return;
         playClickChime();
       },
       { passive: true }
     );
   })();
 </script>
-
-<style>
-  .sound-toggle {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    padding: 5.5px 10px;
-    border-radius: 999px;
-    border: 1px solid var(--hair);
-    background: rgba(14, 18, 28, 0.72);
-    color: var(--muted);
-    font-family: var(--mono);
-    font-size: 10px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    line-height: 1;
-    cursor: pointer;
-    white-space: nowrap;
-    transition:
-      color 0.2s var(--ease-out),
-      border-color 0.2s var(--ease-out),
-      background-color 0.2s var(--ease-out);
-  }
-
-  .sound-toggle:hover {
-    color: var(--ink);
-    border-color: var(--hair-2);
-    background: rgba(20, 26, 39, 0.88);
-  }
-
-  .sound-toggle.is-on {
-    color: var(--ink);
-    border-color: rgba(214, 222, 238, 0.32);
-    background: rgba(214, 222, 238, 0.08);
-  }
-
-  .eq {
-    display: inline-flex;
-    align-items: flex-end;
-    gap: 2px;
-    height: 10px;
-    width: 11px;
-  }
-
-  .bar {
-    display: block;
-    width: 2px;
-    border-radius: 999px;
-    background: currentColor;
-    opacity: 0.55;
-    transition: opacity 0.2s var(--ease-out);
-  }
-
-  .b1 {
-    height: 3.5px;
-  }
-
-  .b2 {
-    height: 6.5px;
-  }
-
-  .b3 {
-    height: 4.5px;
-  }
-
-  @keyframes eq-pulse {
-    0%,
-    100% {
-      transform: scaleY(0.55);
-    }
-    50% {
-      transform: scaleY(1.25);
-    }
-  }
-
-  .sound-toggle.is-on .bar {
-    opacity: 1;
-    transform-origin: bottom center;
-  }
-
-  .sound-toggle.is-on .b1 {
-    animation: eq-pulse 1.8s ease-in-out infinite;
-  }
-
-  .sound-toggle.is-on .b2 {
-    animation: eq-pulse 1.4s ease-in-out 0.25s infinite;
-  }
-
-  .sound-toggle.is-on .b3 {
-    animation: eq-pulse 2s ease-in-out 0.4s infinite;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .sound-toggle.is-on .bar {
-      animation: none;
-    }
-  }
-
-  @media (max-width: 960px) {
-    .sound-label {
-      display: none;
-    }
-
-    .sound-toggle {
-      padding: 6.5px 8px;
-    }
-  }
-</style>

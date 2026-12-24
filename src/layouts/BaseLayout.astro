@@ -11,6 +11,7 @@ import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import SayHiModal from '../components/SayHiModal.astro';
+import SoundControl from '../components/SoundControl.astro';
 import { SITE, withBase } from '../data/site';
 
 interface Props {
@@ -90,6 +91,7 @@ const { title, description = SITE.description, activePath } = Astro.props;
 
     <div class="click-fx" id="click-fx" aria-hidden="true"></div>
     <SayHiModal />
+    <SoundControl />
 
     <script is:inline>
       (() => {
