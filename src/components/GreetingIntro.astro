@@ -1,0 +1,214 @@
+---
+const GREETINGS = [
+  { text: 'नमस्ते', lang: 'hi', hold: 460 },
+  { text: 'Hello', lang: 'en', hold: 300 },
+  { text: 'नमस्कार', lang: 'mr', hold: 230 },
+  { text: 'Bonjour', lang: 'fr', hold: 210 },
+  { text: 'Hola', lang: 'es', hold: 200 },
+  { text: 'Ciao', lang: 'it', hold: 200 },
+  { text: 'こんにちは', lang: 'ja', hold: 220 },
+  { text: '안녕하세요', lang: 'ko', hold: 220 },
+  { text: 'Hallo', lang: 'de', hold: 280 },
+];
+---
+
+<div
+  class="greeting-intro"
+  id="greeting-intro"
+  aria-hidden="true"
+  data-greetings={JSON.stringify(GREETINGS)}
+>
+  <div class="intro-glow"></div>
+  <div class="intro-word-wrap">
+    <span class="intro-dot"></span>
+    <span class="intro-word" id="intro-word" lang="hi">नमस्ते</span>
+  </div>
+  <div class="intro-edge"></div>
+</div>
+
+<script is:inline>
+  (() => {
+    const overlay = document.getElementById('greeting-intro');
+    const wordEl = document.getElementById('intro-word');
+    const root = document.documentElement;
+
+    if (!overlay || !wordEl || !root.classList.contains('intro-active')) {
+      if (overlay) overlay.remove();
+      return;
+    }
+
+    let greetings = [];
+    try {
+      greetings = JSON.parse(overlay.dataset.greetings || '[]');
+    } catch {
+      greetings = [{ text: 'नमस्ते', lang: 'hi', hold: 400 }, { text: 'Hello', lang: 'en', hold: 300 }];
+    }
+
+    let finished = false;
+    let timerId = 0;
+    let idx = 0;
+
+    const finish = () => {
+      if (finished) return;
+      finished = true;
+      window.clearTimeout(timerId);
+      overlay.classList.add('is-leaving');
+      root.classList.remove('intro-locked');
+
+      const cleanup = () => {
+        root.classList.remove('intro-active');
+        overlay.remove();
+      };
+
+      overlay.addEventListener('transitionend', cleanup, { once: true });
+      window.setTimeout(cleanup, 850);
+    };
+
+    const showNext = () => {
+      if (finished) return;
+      const item = greetings[idx];
+      if (!item) {
+        finish();
+        return;
+      }
+
+      wordEl.classList.remove('is-shown');
+      wordEl.textContent = item.text;
+      wordEl.setAttribute('lang', item.lang);
+      // Force reflow so each greeting triggers its crisp fade-and-settle transition
+      void wordEl.offsetWidth;
+      wordEl.classList.add('is-shown');
+
+      idx += 1;
+      timerId = window.setTimeout(showNext, item.hold);
+    };
+
+    // Allow instant skip with click or any key
+    overlay.addEventListener('pointerdown', finish, { once: true });
+    window.addEventListener('keydown', finish, { once: true });
+
+    // Kick off sequence cleanly starting on नमस्ते
+    showNext();
+  })();
+</script>
+
+<style>
+  .greeting-intro {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9990;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(180deg, #07090f 0%, #0a0e18 55%, #0e1320 100%);
+    transform: translateY(0);
+    transition: transform 0.72s cubic-bezier(0.76, 0, 0.24, 1);
+    cursor: pointer;
+    user-select: none;
+    overflow: hidden;
+  }
+
+  :global(html.intro-active) .greeting-intro {
+    display: flex;
+  }
+
+  :global(html.intro-locked),
+  :global(html.intro-locked body) {
+    overflow: hidden;
+  }
+
+  .greeting-intro.is-leaving {
+    transform: translateY(-102%);
+    pointer-events: none;
+  }
+
+  .intro-glow {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: min(560px, 90vw);
+    height: min(360px, 60vh);
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: radial-gradient(
+      closest-side,
+      rgba(130, 152, 204, 0.1) 0%,
+      rgba(75, 92, 130, 0.03) 55%,
+      rgba(10, 14, 24, 0) 100%
+    );
+    pointer-events: none;
+  }
+
+  .intro-word-wrap {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 16px;
+    padding: 0 24px;
+  }
+
+  .intro-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+    opacity: 0.9;
+    flex: none;
+  }
+
+  .intro-word {
+    font-family:
+      'Instrument Serif',
+      'Nirmala UI',
+      'Kohinoor Devanagari',
+      'Noto Serif Devanagari',
+      'Hiragino Mincho ProN',
+      'Yu Mincho',
+      'Malgun Gothic',
+      Georgia,
+      serif;
+    font-weight: 400;
+    font-size: clamp(2.5rem, 6.5vw, 4.1rem);
+    line-height: 1.25;
+    letter-spacing: 0.008em;
+    color: var(--ink);
+    opacity: 0;
+    transform: translateY(6px);
+    transition:
+      opacity 0.16s ease-out,
+      transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    white-space: nowrap;
+  }
+
+  .intro-word.is-shown {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .intro-edge {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(195, 208, 232, 0.22) 50%,
+      transparent 100%
+    );
+    pointer-events: none;
+  }
+
+  @media (max-width: 480px) {
+    .intro-word-wrap {
+      gap: 12px;
+    }
+
+    .intro-dot {
+      width: 6px;
+      height: 6px;
+    }
+  }
+</style>

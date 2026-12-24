@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ArrowIcon from '../components/ArrowIcon.astro';
 import SkillIcon from '../components/SkillIcon.astro';
+import GreetingIntro from '../components/GreetingIntro.astro';
 import {
   FACTS,
   MEASURED_STATS,
@@ -15,6 +16,26 @@ import {
 ---
 
 <BaseLayout title={`${SITE.name} — Backend + AI Engineer`} activePath="/">
+  <script is:inline slot="head">
+    (() => {
+      try {
+        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const navEntry = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+        const isReload = Boolean(navEntry && navEntry.type === 'reload');
+        const internalNav =
+          !isReload &&
+          Boolean(document.referrer) &&
+          new URL(document.referrer).origin === window.location.origin;
+        if (!reduce && !internalNav) {
+          document.documentElement.classList.add('intro-active', 'intro-locked');
+        }
+      } catch {
+        // Fallback: never block content on unexpected browser errors
+      }
+    })();
+  </script>
+  <GreetingIntro slot="overlay" />
+
   <section class="hero" aria-label="Introduction">
     <div class="avatar-frame">
       <img

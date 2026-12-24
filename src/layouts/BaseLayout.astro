@@ -33,8 +33,10 @@ const { title, description = SITE.description, activePath } = Astro.props;
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
+    <slot name="head" />
   </head>
   <body id="top">
+    <slot name="overlay" />
     <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
     <a class="skip-link" href="#main-content">Skip to content</a>
 
