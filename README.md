@@ -119,7 +119,15 @@ The **Currently studying** section on `/` automatically displays your latest **5
 2. Choose **Action** (`log`, `note`, or `complete`), enter the **Video number**, and optionally write **What I learned today**.
 3. Submit the issue. `.github/workflows/study-log.yml` (restricted strictly to `@ramantiw45`) updates the course JSON, commits to `main`, closes the issue with a confirmation comment, and triggers a fresh Pages deploy.
 
-### Option 2 — From your terminal (`npm run study`)
+### Option 2 — Double-click launcher (Windows, no commands needed)
+Double-click **`log-study.bat`** in the project root folder. An interactive menu opens showing your active course and next unwatched lecture, lets you:
+1. Log a new completed video (blocks duplicates automatically, optional note & X post link)
+2. Add or update a note on a video
+3. Attach or update an X post link
+4. Check status / mark course completed / start a new YouTube playlist course
+5. Optionally commit & push directly to GitHub to publish live
+
+### Option 3 — From your terminal (`npm run study`)
 ```bash
 # Check progress across all courses
 npm run study -- status
