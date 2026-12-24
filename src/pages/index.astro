@@ -1,0 +1,1008 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ArrowIcon from '../components/ArrowIcon.astro';
+import SkillIcon from '../components/SkillIcon.astro';
+import {
+  FACTS,
+  MEASURED_STATS,
+  PROJECTS,
+  SITE,
+  SKILLS_ROW_ONE,
+  SKILLS_ROW_TWO,
+  WRITING,
+  withBase,
+} from '../data/site';
+---
+
+<BaseLayout title={`${SITE.name} — Backend + AI Engineer`} activePath="/">
+  <section class="hero" aria-label="Introduction">
+    <div class="avatar-frame">
+      <img
+        src={withBase('/images/raman.png')}
+        alt="Pixel-art portrait of Raman Tiwari under a starry night sky"
+        width="124"
+        height="124"
+        loading="eager"
+        decoding="sync"
+        fetchpriority="high"
+      />
+    </div>
+    <h1>{SITE.headline}</h1>
+    <p class="hero-intro">{SITE.aboutParagraphs[0]}</p>
+    <div class="hero-actions">
+      <a class="say-hi-btn" href={SITE.sayHiHref}>
+        <span>Say hi</span>
+        <ArrowIcon name="up-right" size={11} />
+      </a>
+      <div class="hero-links">
+        <a class="uline" href={SITE.githubUrl} target="_blank" rel="noopener noreferrer">
+          <span>GitHub</span>
+          <ArrowIcon name="up-right" size={10} />
+        </a>
+        <a class="uline" href={SITE.xUrl} target="_blank" rel="noopener noreferrer">
+          <span>X</span>
+          <ArrowIcon name="up-right" size={10} />
+        </a>
+        <a class="uline" href={SITE.linkedinUrl} target="_blank" rel="noopener noreferrer">
+          <span>LinkedIn</span>
+          <ArrowIcon name="up-right" size={10} />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="about-band" aria-labelledby="about-heading" data-reveal>
+    <div class="about-rail">
+      <h2 id="about-heading">About</h2>
+      <dl class="facts-rail">
+        {FACTS.map((fact) => (
+          <div class="fact-item">
+            <dt>{fact.key}</dt>
+            <dd class="fact-val">{fact.value}</dd>
+            <dd class="fact-sub">
+              {'href' in fact && fact.href ? (
+                <a class="uline" href={fact.href}>{fact.sub}</a>
+              ) : (
+                fact.sub
+              )}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+    <div class="about-copy">
+      {SITE.aboutParagraphs.slice(1).map((paragraph) => (
+        <p>{paragraph}</p>
+      ))}
+    </div>
+  </section>
+
+  <section class="skills-section" aria-labelledby="skills-heading" data-reveal>
+    <div class="sec-head">
+      <h2 id="skills-heading">Skills &amp; tools</h2>
+      <div class="sec-meta">
+        <span>Languages, cloud, editors &amp; AI workflow</span>
+      </div>
+    </div>
+
+    <div class="marquee-stack" role="region" aria-label="Skills and tools marquee">
+      <div class="marquee-wrap">
+        <div class="marquee-track track-ltr">
+          <ul class="marquee-group" aria-label="Languages, cloud, and version control">
+            {SKILLS_ROW_ONE.map((skill) => (
+              <li class="skill-item">
+                <span class="skill-icon" aria-hidden="true">
+                  <SkillIcon name={skill.icon} size={18} />
+                </span>
+                <span class="skill-label">{skill.label}</span>
+              </li>
+            ))}
+          </ul>
+          <ul class="marquee-group" aria-hidden="true">
+            {SKILLS_ROW_ONE.map((skill) => (
+              <li class="skill-item">
+                <span class="skill-icon">
+                  <SkillIcon name={skill.icon} size={18} />
+                </span>
+                <span class="skill-label">{skill.label}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <div class="marquee-wrap">
+        <div class="marquee-track track-rtl">
+          <ul class="marquee-group" aria-label="Editors, AI tools, and workflow">
+            {SKILLS_ROW_TWO.map((skill) => (
+              <li class="skill-item">
+                <span class="skill-icon" aria-hidden="true">
+                  <SkillIcon name={skill.icon} size={18} />
+                </span>
+                <span class="skill-label">{skill.label}</span>
+              </li>
+            ))}
+          </ul>
+          <ul class="marquee-group" aria-hidden="true">
+            {SKILLS_ROW_TWO.map((skill) => (
+              <li class="skill-item">
+                <span class="skill-icon">
+                  <SkillIcon name={skill.icon} size={18} />
+                </span>
+                <span class="skill-label">{skill.label}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="work-section" aria-labelledby="my-work-heading" data-reveal>
+    <div class="sec-head">
+      <h2 id="my-work-heading">My Work</h2>
+      <div class="sec-meta">
+        <span>Four live projects, equal weight</span>
+        <a class="uline" href={withBase('/work/')}>
+          <span>All work</span>
+          <ArrowIcon name="right" size={10} />
+        </a>
+      </div>
+    </div>
+    <div class="work-list">
+      {PROJECTS.map((project, idx) => (
+        <article
+          class="work-row"
+          style={`--reveal-delay: ${idx * 65}ms;`}
+          data-reveal
+        >
+          <div class="work-row-meta">
+            <span class="idx tabular">{project.index}</span>
+            <span class="pill">{project.status}</span>
+          </div>
+          <div class="work-row-main">
+            <h3 class="work-row-name">
+              <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">
+                {project.name}
+              </a>
+            </h3>
+            <p class="work-row-desc">{project.summary}</p>
+            <div class="work-row-figs">
+              {project.primaryFigures.map((fig) => (
+                <span class="fig">
+                  <strong class="tabular">{fig.value}</strong>
+                  <span class="fig-label">{fig.label}</span>
+                </span>
+              ))}
+            </div>
+          </div>
+          <div class="work-row-actions">
+            <a
+              class="source"
+              href={project.repoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`View ${project.name} source code on GitHub`}
+            >
+              <span>Code</span>
+              <ArrowIcon name="up-right" size={10} />
+            </a>
+            <a
+              class="source source-primary"
+              href={project.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Open ${project.name} live site`}
+            >
+              <span>Open</span>
+              <ArrowIcon name="up-right" size={10} />
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="stats-panel" aria-label="Measured readings" data-reveal>
+    <div class="stats-head">
+      <span class="k">In the open — measured, not estimated</span>
+      <span class="n">Real readings from the four live projects</span>
+    </div>
+    <div class="stats-grid">
+      {MEASURED_STATS.map((stat) => (
+        <div class="stat">
+          <div class="sv tabular">
+            {stat.value}
+            <span class="unit">{stat.unit}</span>
+          </div>
+          <div class="sl">{stat.label}</div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="writing-section" aria-labelledby="writing-heading" data-reveal>
+    <div class="sec-head">
+      <h2 id="writing-heading">Writing</h2>
+      <div class="sec-meta">
+        <span>Three notes on DEV</span>
+        <a class="uline" href={withBase('/writing/')}>
+          <span>All writing</span>
+          <ArrowIcon name="right" size={10} />
+        </a>
+      </div>
+    </div>
+    <div class="writing-list">
+      {WRITING.map((entry) => (
+        <a
+          class="writing-row"
+          href={entry.url}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <time class="date tabular" datetime={entry.isoDate}>{entry.dateLabel}</time>
+          <span class="title">{entry.title}</span>
+          <span class="source">
+            <span>{entry.source}</span>
+            <ArrowIcon name="up-right" size={10} />
+          </span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="contact-band" id="contact" aria-labelledby="contact-heading" data-reveal>
+    <div class="contact-left">
+      <h2 id="contact-heading">Get in touch</h2>
+      <p>Open to roles and collaborations.</p>
+    </div>
+    <div class="contact-links">
+      <a class="say-hi-btn say-hi-compact" href={SITE.sayHiHref}>
+        <span>Say hi</span>
+        <ArrowIcon name="up-right" size={10} />
+      </a>
+      <a class="uline" href={SITE.xUrl} target="_blank" rel="noopener noreferrer">
+        <span>X @ramantiw45</span>
+        <ArrowIcon name="up-right" size={10} />
+      </a>
+      <a class="uline" href={SITE.githubUrl} target="_blank" rel="noopener noreferrer">
+        <span>GitHub</span>
+        <ArrowIcon name="up-right" size={10} />
+      </a>
+      <a class="uline" href={SITE.linkedinUrl} target="_blank" rel="noopener noreferrer">
+        <span>LinkedIn</span>
+        <ArrowIcon name="up-right" size={10} />
+      </a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  /* Calm centered hero opener */
+  .hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 64px 0 68px;
+  }
+
+  .avatar-frame {
+    width: 124px;
+    height: 124px;
+    border-radius: 20px;
+    border: 1px solid rgba(195, 208, 232, 0.22);
+    background: #0b0e17;
+    overflow: hidden;
+    margin-bottom: 24px;
+    position: relative;
+    box-shadow:
+      0 18px 44px rgba(2, 4, 10, 0.68),
+      0 0 0 4px rgba(185, 200, 232, 0.03);
+    transition:
+      border-color 0.28s var(--ease-out),
+      transform 0.34s var(--ease-out);
+  }
+
+  .avatar-frame:hover {
+    border-color: rgba(214, 222, 238, 0.44);
+    transform: translateY(-2px);
+  }
+
+  .avatar-frame::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+    border-radius: inherit;
+    pointer-events: none;
+  }
+
+  .avatar-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 22%;
+    transform: scale(1.16);
+    transform-origin: 48% 36%;
+    display: block;
+  }
+
+  h1 {
+    font-size: 32px;
+    line-height: 1.12;
+    letter-spacing: 0.002em;
+    color: var(--ink);
+  }
+
+  .hero-intro {
+    margin-top: 14px;
+    max-width: 72ch;
+    font-size: 15px;
+    line-height: 1.65;
+    color: var(--body);
+    text-wrap: balance;
+  }
+
+  .hero-actions {
+    margin-top: 24px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 16px 24px;
+  }
+
+  .say-hi-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8.5px 16px;
+    border-radius: 999px;
+    border: 1px solid rgba(214, 222, 238, 0.36);
+    background: rgba(214, 222, 238, 0.1);
+    color: var(--ink);
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    line-height: 1;
+    transition:
+      background-color 0.22s var(--ease-out),
+      border-color 0.22s var(--ease-out),
+      color 0.22s var(--ease-out),
+      transform 0.22s var(--ease-out);
+  }
+
+  .say-hi-btn:hover {
+    background: rgba(235, 241, 255, 0.18);
+    border-color: rgba(235, 241, 255, 0.65);
+    color: var(--white);
+    transform: translateY(-1px);
+  }
+
+  .say-hi-btn :global(.icon) {
+    transition: transform 0.22s var(--ease-out);
+  }
+
+  .say-hi-btn:hover :global(.icon-up-right) {
+    transform: translate(1.5px, -1.5px);
+  }
+
+  .say-hi-compact {
+    padding: 7px 14px;
+  }
+
+  .hero-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 22px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  /* Two-column editorial About band */
+  .about-band {
+    display: grid;
+    grid-template-columns: 316px minmax(0, 1fr);
+    gap: 40px 64px;
+    align-items: start;
+    padding: 56px 0;
+    border-top: 1px solid var(--hair);
+    border-bottom: 1px solid var(--hair);
+  }
+
+  .about-rail {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .about-rail h2 {
+    font-size: 29px;
+    line-height: 1.1;
+    letter-spacing: 0.002em;
+  }
+
+  .facts-rail {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .fact-item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .fact-item dt {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--faint);
+    margin-bottom: 2px;
+  }
+
+  .fact-item dd {
+    margin: 0;
+  }
+
+  .fact-val {
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--ink);
+  }
+
+  .fact-sub {
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+
+  .about-copy {
+    max-width: 64ch;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding-top: 6px;
+  }
+
+  .about-copy p {
+    font-size: 15px;
+    line-height: 1.72;
+    color: var(--body);
+    text-align: justify;
+    hyphens: auto;
+  }
+
+  .skills-section {
+    margin-top: 72px;
+  }
+
+  .marquee-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .marquee-wrap {
+    overflow: hidden;
+    position: relative;
+    padding: 2px 0;
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      #000 7%,
+      #000 93%,
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      #000 7%,
+      #000 93%,
+      transparent 100%
+    );
+  }
+
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    will-change: transform;
+  }
+
+  .marquee-group {
+    list-style: none;
+    margin: 0;
+    padding: 0 12px 0 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: none;
+  }
+
+  @keyframes scroll-ltr {
+    from {
+      transform: translateX(-50%);
+    }
+    to {
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes scroll-rtl {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  .track-ltr {
+    animation: scroll-ltr 38s linear infinite;
+  }
+
+  .track-rtl {
+    animation: scroll-rtl 42s linear infinite;
+  }
+
+  .marquee-wrap:hover .marquee-track {
+    animation-play-state: paused;
+  }
+
+  .skill-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 16px;
+    border: 1px solid var(--hair);
+    border-radius: 999px;
+    background: var(--panel);
+    color: var(--body);
+    white-space: nowrap;
+    flex: none;
+    transition:
+      border-color 0.2s var(--ease-out),
+      background-color 0.2s var(--ease-out),
+      color 0.2s var(--ease-out);
+  }
+
+  .skill-item:hover {
+    border-color: var(--hair-2);
+    background: var(--panel-2);
+    color: var(--ink);
+  }
+
+  .skill-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 19px;
+    height: 19px;
+    flex: none;
+  }
+
+  .skill-label {
+    font-size: 13.5px;
+    line-height: 1.2;
+    letter-spacing: -0.005em;
+    white-space: nowrap;
+  }
+
+  .work-section {
+    margin-top: 84px;
+  }
+
+  .work-list {
+    border-top: 1px solid var(--hair);
+  }
+
+  .work-row {
+    display: grid;
+    grid-template-columns: 128px minmax(0, 1fr) auto;
+    gap: 20px;
+    align-items: start;
+    padding: 24px 14px;
+    margin: 0 -14px;
+    border-bottom: 1px solid var(--hair);
+    border-radius: 6px;
+    transition:
+      border-color 0.22s var(--ease-out),
+      background-color 0.22s var(--ease-out),
+      opacity 0.62s var(--ease-out),
+      transform 0.62s var(--ease-out);
+  }
+
+  .work-row:hover {
+    background: rgba(195, 208, 232, 0.032);
+    border-bottom-color: var(--hair-2);
+  }
+
+  .work-row-meta {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding-top: 4px;
+  }
+
+  .work-row-meta .idx {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: var(--faint);
+  }
+
+  .work-row-main {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .work-row-name {
+    font-family: var(--serif);
+    font-size: 24px;
+    line-height: 1.15;
+    letter-spacing: 0.002em;
+    color: var(--ink);
+    transition: color 0.2s var(--ease-out);
+  }
+
+  .work-row:hover .work-row-name {
+    color: var(--white);
+  }
+
+  .work-row-name a {
+    transition: color 0.2s var(--ease-out);
+  }
+
+  .work-row-name a:hover {
+    color: var(--white);
+  }
+
+  .work-row-desc {
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--body);
+    max-width: 78ch;
+  }
+
+  .work-row-figs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 8px 20px;
+    margin-top: 4px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.02em;
+    color: var(--muted);
+  }
+
+  .work-row-figs .fig {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 5px;
+  }
+
+  .work-row-figs strong {
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .work-row-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding-top: 6px;
+  }
+
+  .work-row .source {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    white-space: nowrap;
+    transition: color 0.2s var(--ease-out);
+  }
+
+  .work-row .source-primary {
+    color: var(--body);
+  }
+
+  .work-row .source:hover {
+    color: var(--white);
+  }
+
+  .work-row .source :global(.icon) {
+    transition: transform 0.22s var(--ease-out);
+  }
+
+  .work-row .source:hover :global(.icon-up-right) {
+    transform: translate(1.5px, -1.5px);
+  }
+
+  /* Measured readings panel */
+  .stats-panel {
+    margin-top: 60px;
+    border: 1px solid var(--hair);
+    border-radius: var(--radius);
+    background: rgba(13, 17, 26, 0.76);
+    overflow: hidden;
+  }
+
+  .stats-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding: 12px 24px;
+    border-bottom: 1px solid var(--hair);
+  }
+
+  .stats-head .k {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--body);
+  }
+
+  .stats-head .n {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    color: var(--faint);
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: 0.92fr 1.18fr 1.02fr 0.88fr;
+  }
+
+  .stat {
+    padding: 22px 24px 24px;
+    border-left: 1px solid var(--hair);
+  }
+
+  .stat:first-child {
+    border-left: 0;
+  }
+
+  .stat .sv {
+    font-family: var(--serif);
+    font-size: 30px;
+    line-height: 1.08;
+    letter-spacing: 0.002em;
+    color: var(--ink);
+  }
+
+  .stat .unit {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    margin-left: 6px;
+  }
+
+  .stat .sl {
+    margin-top: 8px;
+    font-size: 12.5px;
+    line-height: 1.45;
+    color: var(--muted);
+  }
+
+  .writing-section {
+    margin-top: 84px;
+  }
+
+  .contact-band {
+    margin-top: 84px;
+    margin-bottom: 64px;
+    padding-top: 40px;
+    border-top: 1px solid var(--hair);
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 20px 32px;
+    flex-wrap: wrap;
+  }
+
+  .contact-left {
+    display: flex;
+    align-items: baseline;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+
+  .contact-left h2 {
+    font-size: 29px;
+    line-height: 1.1;
+    letter-spacing: 0.002em;
+  }
+
+  .contact-left p {
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  .contact-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px 20px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .skill-item,
+    .avatar-frame,
+    .say-hi-btn,
+    .say-hi-btn :global(.icon),
+    .work-row,
+    .work-row-name,
+    .work-row-name a,
+    .work-row .source,
+    .work-row .source :global(.icon) {
+      transition: none;
+    }
+
+    .marquee-wrap {
+      -webkit-mask-image: none;
+      mask-image: none;
+    }
+
+    .marquee-track {
+      animation: none;
+      width: auto;
+    }
+
+    .marquee-group {
+      flex-wrap: wrap;
+      padding-right: 0;
+    }
+
+    .marquee-group[aria-hidden='true'] {
+      display: none;
+    }
+  }
+
+  @media (max-width: 960px) {
+    .about-band {
+      grid-template-columns: 1fr;
+      gap: 28px;
+      padding: 44px 0;
+    }
+
+    .facts-rail {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px 24px;
+    }
+
+    .about-copy {
+      padding-top: 0;
+    }
+
+    .stats-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .stat:nth-child(odd) {
+      border-left: 0;
+    }
+
+    .stat:nth-child(n + 3) {
+      border-top: 1px solid var(--hair);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .hero {
+      padding: 44px 0 48px;
+    }
+
+    .avatar-frame {
+      width: 108px;
+      height: 108px;
+      border-radius: 18px;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: 29px;
+    }
+
+    .about-band {
+      padding: 36px 0;
+      gap: 24px;
+    }
+
+    .facts-rail {
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .about-copy {
+      gap: 14px;
+    }
+
+    .about-copy p {
+      font-size: 14.5px;
+      line-height: 1.68;
+      text-align: left;
+      hyphens: none;
+    }
+
+    .stats-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .stat {
+      border-left: 0;
+      border-top: 1px solid var(--hair);
+      padding: 18px 20px;
+    }
+
+    .stat:first-child {
+      border-top: 0;
+    }
+
+    .skills-section,
+    .work-section,
+    .writing-section,
+    .contact-band {
+      margin-top: 56px;
+    }
+
+    .stats-panel {
+      margin-top: 40px;
+    }
+
+    .contact-band {
+      margin-bottom: 44px;
+      padding-top: 32px;
+    }
+
+    .work-row {
+      grid-template-columns: 1fr auto;
+      gap: 8px 12px;
+      padding: 18px 8px;
+      margin: 0 -8px;
+    }
+
+    .work-row-meta {
+      grid-column: 1 / -1;
+      padding-top: 0;
+    }
+
+    .work-row-name {
+      font-size: 22px;
+    }
+
+    .work-row-actions {
+      padding-top: 4px;
+      gap: 14px;
+    }
+
+    .work-row .source {
+      padding-top: 0;
+    }
+  }
+</style>

@@ -1,0 +1,167 @@
+---
+import { SITE, withBase } from '../data/site';
+import ArrowIcon from './ArrowIcon.astro';
+
+interface Props {
+  activePath: '/' | '/work/' | '/writing/';
+}
+
+const { activePath } = Astro.props;
+const contactHref = activePath === '/' ? '#contact' : `${withBase('/')}#contact`;
+---
+
+<footer class="site-footer">
+  <div class="foot-grid">
+    <nav aria-label="Site">
+      <h2>Site</h2>
+      <ul>
+        <li><a href={withBase('/')}>About</a></li>
+        <li><a href={withBase('/work/')}>Work</a></li>
+        <li><a href={withBase('/writing/')}>Writing</a></li>
+        <li><a href={contactHref}>Contact</a></li>
+      </ul>
+    </nav>
+
+    <nav aria-label="Elsewhere">
+      <h2>Elsewhere</h2>
+      <ul>
+        <li>
+          <a href={SITE.githubUrl} target="_blank" rel="noopener noreferrer">
+            <span>GitHub</span>
+            <ArrowIcon name="up-right" size={10} />
+          </a>
+        </li>
+        <li>
+          <a href={SITE.xUrl} target="_blank" rel="noopener noreferrer">
+            <span>X</span>
+            <ArrowIcon name="up-right" size={10} />
+          </a>
+        </li>
+        <li>
+          <a href={SITE.linkedinUrl} target="_blank" rel="noopener noreferrer">
+            <span>LinkedIn</span>
+            <ArrowIcon name="up-right" size={10} />
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <nav aria-label="Direct">
+      <h2>Direct</h2>
+      <ul>
+        <li>
+          <a href={SITE.emailHref}>
+            <span>Email</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+
+  <div class="foot-bar">
+    <span>{SITE.copyright}</span>
+    <a class="uline back-top" href="#top">
+      <span>Back to top</span>
+      <ArrowIcon name="up" size={10} />
+    </a>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    position: relative;
+    z-index: 1;
+    margin-top: auto;
+    border-top: 1px solid var(--hair);
+    padding: 36px 0 28px;
+  }
+
+  .foot-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+  }
+
+  h2 {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 0 0 10px;
+  }
+
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  li a {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--body);
+    transition: color 0.2s var(--ease-out);
+  }
+
+  li a:hover {
+    color: var(--white);
+  }
+
+  li a :global(.icon) {
+    color: var(--faint);
+    transition:
+      transform 0.2s var(--ease-out),
+      color 0.2s var(--ease-out);
+  }
+
+  li a:hover :global(.icon-up-right) {
+    color: var(--ink);
+    transform: translate(1.5px, -1.5px);
+  }
+
+  .foot-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid var(--hair);
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+  }
+
+  .back-top {
+    border-bottom-color: transparent;
+    color: var(--body);
+  }
+
+  .back-top:hover {
+    border-bottom-color: var(--link-line);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    li a,
+    li a :global(.icon) {
+      transition: none;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .foot-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px 18px;
+    }
+  }
+</style>

@@ -1,0 +1,237 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArrowIcon from '../../components/ArrowIcon.astro';
+import { SITE, WRITING, withBase } from '../../data/site';
+---
+
+<BaseLayout
+  title={`Writing — ${SITE.name}`}
+  description="Notes published on DEV by Raman Tiwari about honest systems, cost constraints, and open-weight AI."
+  activePath="/writing/"
+>
+  <section class="page-intro">
+    <h1>Writing</h1>
+    <p class="intro-copy">
+      Three notes published on DEV. Stored directly as an editable list — no embedded widgets or
+      live fetching.
+    </p>
+  </section>
+
+  <section class="entries-band" aria-label="Published notes">
+    <div class="writing-list">
+      {WRITING.map((entry) => (
+        <a
+          class="entry-row"
+          href={entry.url}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <time class="date tabular" datetime={entry.isoDate}>{entry.dateLabel}</time>
+          <div class="entry-main">
+            <h2>{entry.title}</h2>
+            <p>{entry.note}</p>
+          </div>
+          <span class="source">
+            <span>{entry.source}</span>
+            <ArrowIcon name="up-right" size={10} />
+          </span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="page-close">
+    <p>All articles are hosted on DEV. Reach out on X or email to talk about any note.</p>
+    <div class="close-links">
+      <a class="uline" href={SITE.devUrl} target="_blank" rel="noopener noreferrer">
+        <span>DEV profile</span>
+        <ArrowIcon name="up-right" size={10} />
+      </a>
+      <a class="uline" href={withBase('/work/')}>
+        <span>See work</span>
+        <ArrowIcon name="right" size={10} />
+      </a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-intro {
+    padding: 56px 0 36px;
+    border-bottom: 1px solid var(--hair);
+  }
+
+  h1 {
+    font-size: 32px;
+    line-height: 1.12;
+    letter-spacing: 0.002em;
+  }
+
+  .intro-copy {
+    margin-top: 12px;
+    max-width: 74ch;
+    font-size: 15px;
+    line-height: 1.68;
+    color: var(--body);
+    text-wrap: pretty;
+  }
+
+  .entries-band {
+    padding: 0;
+  }
+
+  .entries-band .writing-list {
+    border-top: 0;
+  }
+
+  .entry-row {
+    display: grid;
+    grid-template-columns: 128px minmax(0, 1fr) auto;
+    gap: 20px;
+    align-items: start;
+    padding: 28px 14px;
+    margin: 0 -14px;
+    border-bottom: 1px solid var(--hair);
+    border-radius: 6px;
+    transition:
+      background-color 0.22s var(--ease-out),
+      border-color 0.22s var(--ease-out);
+  }
+
+  .entry-row:hover {
+    background: rgba(195, 208, 232, 0.032);
+    border-bottom-color: var(--hair-2);
+  }
+
+  .date {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding-top: 5px;
+    white-space: nowrap;
+  }
+
+  .entry-main {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .entry-main h2 {
+    font-family: var(--serif);
+    font-size: 25px;
+    line-height: 1.24;
+    letter-spacing: 0.002em;
+    color: var(--ink);
+    transition: color 0.2s var(--ease-out);
+  }
+
+  .entry-row:hover .entry-main h2 {
+    color: var(--white);
+  }
+
+  .entry-main p {
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--body);
+    max-width: 66ch;
+  }
+
+  .source {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding-top: 6px;
+    white-space: nowrap;
+    transition: color 0.2s var(--ease-out);
+  }
+
+  .entry-row:hover .source {
+    color: var(--ink);
+  }
+
+  .source :global(.icon) {
+    transition: transform 0.2s var(--ease-out);
+  }
+
+  .entry-row:hover .source :global(.icon-up-right) {
+    transform: translate(1.5px, -1.5px);
+  }
+
+  .page-close {
+    margin-bottom: 56px;
+    padding-top: 32px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px 24px;
+    flex-wrap: wrap;
+  }
+
+  .page-close p {
+    font-size: 13.5px;
+    color: var(--muted);
+    max-width: 62ch;
+  }
+
+  .close-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .entry-row,
+    .entry-main h2,
+    .source,
+    .source :global(.icon) {
+      transition: none;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .page-intro {
+      padding: 28px 0 22px;
+    }
+
+    h1 {
+      font-size: 29px;
+    }
+
+    .entry-row {
+      grid-template-columns: 1fr auto;
+      gap: 6px 12px;
+      padding: 20px 8px;
+      margin: 0 -8px;
+    }
+
+    .date {
+      grid-column: 1 / -1;
+      padding-top: 0;
+      font-size: 10px;
+    }
+
+    .entry-main h2 {
+      font-size: 21px;
+    }
+
+    .source {
+      padding-top: 3px;
+    }
+
+    .page-close {
+      margin-bottom: 32px;
+    }
+  }
+</style>

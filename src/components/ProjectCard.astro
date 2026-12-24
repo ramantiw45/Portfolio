@@ -1,0 +1,301 @@
+---
+import type { Project } from '../data/site';
+import ArrowIcon from './ArrowIcon.astro';
+
+interface Props {
+  project: Project;
+  variant?: 'compact' | 'detailed';
+}
+
+const { project, variant = 'compact' } = Astro.props;
+---
+
+<article class:list={['project-card', variant]}>
+  <div class="card-top">
+    <span class="idx tabular">{project.index}</span>
+    <span class="pill">{project.status}</span>
+    <div class="top-actions">
+      <a
+        class="repo-link"
+        href={project.repoUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`View ${project.name} repository on GitHub`}
+      >
+        <span>Code</span>
+        <ArrowIcon name="up-right" size={10} />
+      </a>
+      <a
+        class="open-link"
+        href={project.liveUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`Open ${project.name} live site`}
+      >
+        <span>Open</span>
+        <ArrowIcon name="up-right" size={10} />
+      </a>
+    </div>
+  </div>
+
+  <div class="card-body">
+    <h3 class="name">
+      <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">
+        {project.name}
+      </a>
+    </h3>
+    <p class="desc">{variant === 'detailed' ? project.detail : project.summary}</p>
+    {variant === 'detailed' && (
+      <>
+        <p class="constraint">{project.constraint}</p>
+        <p class="stack">{project.stack}</p>
+      </>
+    )}
+  </div>
+
+  <div class:list={['figs', variant === 'detailed' ? 'figs-four' : 'figs-two']}>
+    {project.primaryFigures.map((fig) => (
+      <span class="fig">
+        <strong class="tabular">{fig.value}</strong>
+        <span class="fig-label">{fig.label}</span>
+      </span>
+    ))}
+    {variant === 'detailed' &&
+      project.secondaryFigures.map((fig) => (
+        <span class="fig">
+          <strong class="tabular">{fig.value}</strong>
+          <span class="fig-label">{fig.label}</span>
+        </span>
+      ))}
+  </div>
+</article>
+
+<style>
+  .project-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 18px 20px;
+    border-radius: var(--radius);
+    border: 1px solid var(--hair);
+    background: var(--panel);
+    overflow: hidden;
+    height: 100%;
+    transition:
+      border-color 0.24s var(--ease-out),
+      background-color 0.24s var(--ease-out);
+  }
+
+  .project-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(120% 130% at 100% 0%, rgba(185, 200, 232, 0.045), transparent 58%);
+    pointer-events: none;
+    transition: opacity 0.24s var(--ease-out);
+  }
+
+  .project-card:hover {
+    border-color: var(--hair-2);
+    background: var(--panel-2);
+  }
+
+  .card-top,
+  .card-body,
+  .figs {
+    position: relative;
+    z-index: 1;
+  }
+
+  .card-top {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+
+  .idx {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: var(--faint);
+  }
+
+  .top-actions {
+    margin-left: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .repo-link,
+  .open-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding-bottom: 1.5px;
+    transition:
+      color 0.2s var(--ease-out),
+      border-color 0.2s var(--ease-out);
+  }
+
+  .repo-link {
+    color: var(--muted);
+    border-bottom: 1px solid transparent;
+  }
+
+  .repo-link:hover {
+    color: var(--ink);
+    border-color: var(--link-line);
+  }
+
+  .open-link {
+    color: var(--body);
+    border-bottom: 1px solid var(--link-line);
+  }
+
+  .open-link:hover {
+    color: var(--white);
+    border-color: var(--link-line-strong);
+  }
+
+  .repo-link :global(.icon),
+  .open-link :global(.icon) {
+    transition: transform 0.2s var(--ease-out);
+  }
+
+  .repo-link:hover :global(.icon-up-right),
+  .open-link:hover :global(.icon-up-right) {
+    transform: translate(1.5px, -1.5px);
+  }
+
+  .card-body {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    flex: 1;
+  }
+
+  .name {
+    font-family: var(--serif);
+    font-size: 24px;
+    line-height: 1.15;
+    letter-spacing: 0.002em;
+    color: var(--ink);
+  }
+
+  .name a {
+    transition: color 0.2s var(--ease-out);
+  }
+
+  .name a:hover {
+    color: var(--white);
+  }
+
+  .desc {
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: var(--body);
+  }
+
+  .compact .desc {
+    min-height: calc(13.5px * 1.5 * 2);
+  }
+
+  .detailed {
+    padding: 22px 24px;
+    gap: 18px;
+  }
+
+  .detailed .name {
+    font-size: 27px;
+  }
+
+  .detailed .desc {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .constraint {
+    margin-top: 4px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+
+  .stack {
+    margin-top: 4px;
+    font-family: var(--mono);
+    font-size: 11px;
+    line-height: 1.6;
+    letter-spacing: 0.01em;
+    color: var(--faint);
+    text-wrap: balance;
+  }
+
+  .figs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 10px 18px;
+    padding-top: 12px;
+    border-top: 1px solid var(--hair);
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.02em;
+    color: var(--muted);
+  }
+
+  .figs-four {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 16px;
+    padding-top: 14px;
+  }
+
+  .fig {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 5px;
+  }
+
+  .fig strong {
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .fig-label {
+    color: var(--muted);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .project-card,
+    .project-card::before,
+    .open-link,
+    .open-link :global(.icon),
+    .name a {
+      transition: none;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .project-card,
+    .detailed {
+      padding: 16px 18px;
+    }
+
+    .compact .desc {
+      min-height: 0;
+    }
+
+    .figs-four {
+      grid-template-columns: 1fr;
+      gap: 7px;
+    }
+  }
+</style>

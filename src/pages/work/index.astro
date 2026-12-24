@@ -1,0 +1,113 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import ArrowIcon from '../../components/ArrowIcon.astro';
+import { PROJECTS, SITE, withBase } from '../../data/site';
+---
+
+<BaseLayout
+  title={`Work — ${SITE.name}`}
+  description="Four live projects by Raman Tiwari — DocSpecs, Udhaar Book, Sloth Ledger, and Sill — presented with equal weight and real measured figures."
+  activePath="/work/"
+>
+  <section class="page-intro">
+    <h1>Work</h1>
+    <p class="intro-copy">
+      Four live projects, carried with equal weight. Each one says what it did, what it cost, and
+      where its limits sit.
+    </p>
+  </section>
+
+  <section class="projects-band" aria-label="All live projects">
+    <div class="work-grid">
+      {PROJECTS.map((project) => (
+        <ProjectCard project={project} variant="detailed" />
+      ))}
+    </div>
+  </section>
+
+  <section class="page-close">
+    <p>Source code and repositories live on GitHub. Questions about any system are welcome on X or email.</p>
+    <div class="close-links">
+      <a class="uline" href={SITE.githubUrl} target="_blank" rel="noopener noreferrer">
+        <span>GitHub</span>
+        <ArrowIcon name="up-right" size={10} />
+      </a>
+      <a class="uline" href={withBase('/writing/')}>
+        <span>Read writing</span>
+        <ArrowIcon name="right" size={10} />
+      </a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-intro {
+    padding: 56px 0 36px;
+    border-bottom: 1px solid var(--hair);
+  }
+
+  h1 {
+    font-size: 32px;
+    line-height: 1.12;
+    letter-spacing: 0.002em;
+  }
+
+  .intro-copy {
+    margin-top: 12px;
+    max-width: 74ch;
+    font-size: 15px;
+    line-height: 1.68;
+    color: var(--body);
+    text-wrap: pretty;
+  }
+
+  .projects-band {
+    padding: 36px 0 56px;
+  }
+
+  .page-close {
+    margin-bottom: 56px;
+    padding-top: 32px;
+    border-top: 1px solid var(--hair);
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px 24px;
+    flex-wrap: wrap;
+  }
+
+  .page-close p {
+    font-size: 13.5px;
+    color: var(--muted);
+    max-width: 62ch;
+  }
+
+  .close-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 560px) {
+    .page-intro {
+      padding: 28px 0 22px;
+    }
+
+    h1 {
+      font-size: 29px;
+    }
+
+    .projects-band {
+      padding: 22px 0 32px;
+    }
+
+    .page-close {
+      margin-bottom: 32px;
+    }
+  }
+</style>

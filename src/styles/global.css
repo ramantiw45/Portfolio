@@ -1,0 +1,624 @@
+/* Night Cairn — deep blue-black night palette leaning toward black */
+:root {
+  --bg: #0a0d14;
+  --bg-zenith: #07090f;
+  --bg-mid: #0c101a;
+  --bg-horizon: #111726;
+  --deep: #05070c;
+  --panel: rgba(14, 18, 28, 0.78);
+  --panel-2: rgba(20, 26, 39, 0.88);
+  --ink: #f1f3f8;
+  --body: #c4cad6;
+  --muted: #969fb2;
+  --faint: #7f899e;
+  --accent: #d6deee;
+  --white: #ffffff;
+  --tint: rgba(195, 208, 232, 0.06);
+  --hair: rgba(195, 208, 232, 0.09);
+  --hair-2: rgba(195, 208, 232, 0.2);
+  --link-line: rgba(195, 208, 232, 0.3);
+  --link-line-strong: rgba(241, 243, 248, 0.75);
+  --radius: 10px;
+  --radius-pill: 999px;
+  --max-w: 1160px;
+
+  --serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  --sans: 'DM Sans', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Consolas, monospace;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--bg-zenith);
+  color: var(--ink);
+  scroll-behavior: smooth;
+  scrollbar-color: #283044 #0a0d14;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  position: relative;
+  overflow-x: clip;
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--ink);
+  background: linear-gradient(
+    180deg,
+    var(--bg-zenith) 0%,
+    #090c14 26%,
+    var(--bg-mid) 58%,
+    #0e131f 84%,
+    var(--bg-horizon) 100%
+  );
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  caret-color: var(--accent);
+}
+
+/* Browser surface theming */
+::selection {
+  background: rgba(165, 182, 216, 0.22);
+  color: var(--white);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #080b12;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #232a3c;
+  border: 2px solid #080b12;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #313b54;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  text-underline-offset: 4px;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 1.5px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--serif);
+  font-weight: 400;
+  color: var(--ink);
+  letter-spacing: 0.002em;
+  text-wrap: balance;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.mono {
+  font-family: var(--mono);
+}
+
+/* Skip link for keyboard navigation */
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 50;
+  padding: 8px 14px;
+  background: var(--panel-2);
+  border: 1px solid var(--hair-2);
+  border-radius: 6px;
+  color: var(--white);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transform: translateY(-160%);
+  transition: transform 0.2s var(--ease-out);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+/* Atmospheric starry night sky backdrop */
+.sky {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background-image:
+    radial-gradient(circle at 3% 8%, rgba(242, 245, 255, 0.72) 0 1px, transparent 1.9px),
+    radial-gradient(circle at 7% 22%, rgba(200, 216, 255, 0.45) 0 0.9px, transparent 1.6px),
+    radial-gradient(circle at 11% 14%, rgba(255, 248, 232, 0.65) 0 1.2px, transparent 2px),
+    radial-gradient(circle at 16% 31%, rgba(200, 216, 255, 0.35) 0 0.9px, transparent 1.6px),
+    radial-gradient(circle at 21% 6%, rgba(242, 245, 255, 0.58) 0 1px, transparent 1.8px),
+    radial-gradient(circle at 25% 19%, rgba(190, 210, 255, 0.42) 0 1.1px, transparent 1.9px),
+    radial-gradient(circle at 30% 42%, rgba(242, 245, 255, 0.28) 0 0.9px, transparent 1.5px),
+    radial-gradient(circle at 34% 10%, rgba(255, 250, 238, 0.68) 0 1.2px, transparent 2.1px),
+    radial-gradient(circle at 39% 28%, rgba(200, 216, 255, 0.32) 0 0.9px, transparent 1.6px),
+    radial-gradient(circle at 43% 5%, rgba(242, 245, 255, 0.52) 0 1px, transparent 1.7px),
+    radial-gradient(circle at 48% 16%, rgba(200, 216, 255, 0.26) 0 0.9px, transparent 1.5px),
+    radial-gradient(circle at 54% 9%, rgba(242, 245, 255, 0.6) 0 1.1px, transparent 1.9px),
+    radial-gradient(circle at 58% 26%, rgba(200, 216, 255, 0.36) 0 0.9px, transparent 1.5px),
+    radial-gradient(circle at 63% 7%, rgba(255, 248, 232, 0.74) 0 1.2px, transparent 2.1px),
+    radial-gradient(circle at 68% 21%, rgba(200, 216, 255, 0.38) 0 1px, transparent 1.7px),
+    radial-gradient(circle at 73% 12%, rgba(242, 245, 255, 0.5) 0 0.9px, transparent 1.6px),
+    radial-gradient(circle at 77% 4%, rgba(200, 216, 255, 0.62) 0 1.1px, transparent 1.9px),
+    radial-gradient(circle at 82% 29%, rgba(242, 245, 255, 0.34) 0 0.9px, transparent 1.5px),
+    radial-gradient(circle at 86% 14%, rgba(200, 216, 255, 0.56) 0 1.1px, transparent 2px),
+    radial-gradient(circle at 91% 6%, rgba(255, 248, 232, 0.78) 0 1.3px, transparent 2.3px),
+    radial-gradient(circle at 95% 22%, rgba(200, 216, 255, 0.44) 0 1px, transparent 1.7px),
+    radial-gradient(circle at 98% 37%, rgba(242, 245, 255, 0.32) 0 0.9px, transparent 1.5px),
+    radial-gradient(circle at 5% 47%, rgba(200, 216, 255, 0.3) 0 0.9px, transparent 1.6px),
+    radial-gradient(circle at 9% 63%, rgba(242, 245, 255, 0.28) 0 1px, transparent 1.7px),
+    radial-gradient(circle at 14% 78%, rgba(200, 216, 255, 0.24) 0 0.9px, transparent 1.5px),
+    radial-gradient(circle at 22% 54%, rgba(242, 245, 255, 0.2) 0 0.9px, transparent 1.5px),
+    radial-gradient(circle at 38% 68%, rgba(200, 216, 255, 0.18) 0 0.9px, transparent 1.4px),
+    radial-gradient(circle at 52% 58%, rgba(242, 245, 255, 0.22) 0 0.9px, transparent 1.5px),
+    radial-gradient(circle at 66% 48%, rgba(200, 216, 255, 0.26) 0 0.9px, transparent 1.6px),
+    radial-gradient(circle at 75% 64%, rgba(242, 245, 255, 0.24) 0 1px, transparent 1.7px),
+    radial-gradient(circle at 88% 52%, rgba(200, 216, 255, 0.32) 0 1px, transparent 1.8px),
+    radial-gradient(circle at 93% 71%, rgba(242, 245, 255, 0.26) 0 0.9px, transparent 1.6px),
+    radial-gradient(circle at 4% 84%, rgba(200, 216, 255, 0.22) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 81% 83%, rgba(242, 245, 255, 0.22) 0 0.9px, transparent 1.6px);
+  background-repeat: no-repeat;
+}
+
+/* Soft moonlight dome behind the upper hero */
+.sky::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: -190px;
+  width: min(980px, 130vw);
+  height: 520px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    rgba(110, 128, 175, 0.09) 0%,
+    rgba(75, 92, 130, 0.035) 46%,
+    rgba(12, 16, 26, 0) 100%
+  );
+}
+
+/* Subtle secondary star layer that gently twinkles */
+@keyframes star-twinkle {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.sky::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 13% 9%, rgba(255, 255, 255, 0.85) 0 1.3px, transparent 2.6px),
+    radial-gradient(circle at 29% 15%, rgba(210, 225, 255, 0.8) 0 1.1px, transparent 2.3px),
+    radial-gradient(circle at 60% 14%, rgba(255, 250, 236, 0.82) 0 1.2px, transparent 2.5px),
+    radial-gradient(circle at 84% 8%, rgba(210, 225, 255, 0.88) 0 1.3px, transparent 2.6px),
+    radial-gradient(circle at 92% 31%, rgba(255, 255, 255, 0.72) 0 1.1px, transparent 2.2px),
+    radial-gradient(circle at 7% 39%, rgba(210, 225, 255, 0.68) 0 1.1px, transparent 2.2px);
+  background-repeat: no-repeat;
+  animation: star-twinkle 6.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sky::after {
+    animation: none;
+    opacity: 0.75;
+  }
+}
+
+/* Layered distant night ridge silhouettes & low horizon mist behind the footer */
+.fog-bank {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 300px;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.fog-bank svg {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Main shell */
+.shell {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: var(--max-w);
+  min-height: 100svh;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1 0 auto;
+  width: 100%;
+}
+
+/* Shared inline link style */
+.uline {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--body);
+  border-bottom: 1px solid var(--link-line);
+  padding-bottom: 2px;
+  transition:
+    color 0.2s var(--ease-out),
+    border-color 0.2s var(--ease-out);
+}
+
+.uline:hover {
+  color: var(--white);
+  border-color: var(--link-line-strong);
+}
+
+.uline .icon {
+  transition: transform 0.22s var(--ease-out);
+}
+
+.uline:hover .icon-up-right {
+  transform: translate(1.5px, -1.5px);
+}
+
+.uline:hover .icon-right {
+  transform: translateX(2.5px);
+}
+
+.uline:hover .icon-up {
+  transform: translateY(-2px);
+}
+
+/* Shared pill */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  line-height: 1;
+  color: var(--accent);
+  border: 1px solid var(--hair-2);
+  border-radius: var(--radius-pill);
+  padding: 4.5px 9px;
+  background: var(--tint);
+  white-space: nowrap;
+}
+
+.dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+  display: inline-block;
+  flex: none;
+}
+
+/* Shared section heading row */
+.sec-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px 24px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+
+.sec-head h2 {
+  font-size: 29px;
+  line-height: 1.1;
+  letter-spacing: 0.002em;
+}
+
+.sec-meta {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+}
+
+.sec-meta a {
+  color: var(--body);
+}
+
+/* Equal 2x2 project grid */
+.work-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+/* Shared hairline list rows (matched across My Work & Writing) */
+.writing-list {
+  border-top: 1px solid var(--hair);
+}
+
+.writing-row {
+  display: grid;
+  grid-template-columns: 128px minmax(0, 1fr) auto;
+  gap: 20px;
+  align-items: center;
+  padding: 20px 14px;
+  margin: 0 -14px;
+  border-bottom: 1px solid var(--hair);
+  border-radius: 6px;
+  transition:
+    background-color 0.22s var(--ease-out),
+    border-color 0.22s var(--ease-out);
+}
+
+.writing-row:hover {
+  background: rgba(195, 208, 232, 0.032);
+  border-bottom-color: var(--hair-2);
+}
+
+.writing-row .date {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.writing-row .title {
+  font-family: var(--serif);
+  font-size: 21px;
+  line-height: 1.28;
+  letter-spacing: 0.002em;
+  color: var(--ink);
+  transition: color 0.2s var(--ease-out);
+}
+
+.writing-row:hover .title {
+  color: var(--white);
+}
+
+.writing-row .source {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+  transition: color 0.2s var(--ease-out);
+}
+
+.writing-row:hover .source {
+  color: var(--ink);
+}
+
+.writing-row:hover .source .icon-up-right {
+  transform: translate(1.5px, -1.5px);
+}
+
+.writing-row .icon {
+  transition: transform 0.22s var(--ease-out);
+}
+
+/* Subtle top moonlight scroll progress hairline */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1.5px;
+  z-index: 60;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(160, 180, 220, 0.25), rgba(235, 241, 255, 0.85));
+  transform: scaleX(0);
+  transform-origin: left center;
+  opacity: 0;
+  transition: opacity 0.25s var(--ease-out);
+}
+
+.scroll-progress.visible {
+  opacity: 1;
+}
+
+/* Subtle click starlight ripple & sparks */
+.click-fx {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  overflow: hidden;
+}
+
+.click-ring {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1px solid rgba(214, 222, 238, 0.45);
+  transform: translate(-50%, -50%) scale(0.4);
+  opacity: 0.9;
+  animation: ring-expand 0.56s var(--ease-out) forwards;
+}
+
+@keyframes ring-expand {
+  0% {
+    transform: translate(-50%, -50%) scale(0.4);
+    opacity: 0.8;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(4.8);
+    opacity: 0;
+  }
+}
+
+.click-spark {
+  position: absolute;
+  width: 2.5px;
+  height: 2.5px;
+  border-radius: 50%;
+  background: rgba(236, 242, 255, 0.9);
+  transform: translate(-50%, -50%);
+  animation: spark-drift 0.52s var(--ease-out) forwards;
+}
+
+@keyframes spark-drift {
+  0% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0.2);
+    opacity: 0;
+  }
+}
+
+/* Progressive-enhancement scroll reveal (visible by default without JS) */
+.js-ready [data-reveal] {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 0.62s var(--ease-out),
+    transform 0.62s var(--ease-out);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.js-ready [data-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* One restrained entrance moment from a visible default */
+@keyframes settle-in {
+  from {
+    opacity: 0.9;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page-enter {
+  animation: settle-in 0.4s var(--ease-out) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-progress,
+  .click-fx {
+    display: none;
+  }
+
+  .js-ready [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .page-enter {
+    animation: none;
+  }
+
+  .uline,
+  .uline .icon,
+  .writing-row,
+  .writing-row .title,
+  .writing-row .source,
+  .writing-row .icon {
+    transition: none;
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 820px) {
+  .work-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .shell {
+    padding: 0 18px;
+  }
+
+  .writing-row {
+    grid-template-columns: 1fr auto;
+    gap: 6px 12px;
+    padding: 16px 8px;
+    margin: 0 -8px;
+  }
+
+  .writing-row .date {
+    grid-column: 1 / -1;
+    font-size: 10.5px;
+  }
+
+  .writing-row .title {
+    font-size: 19px;
+  }
+}
