@@ -1,5 +1,6 @@
 ---
 import { NAV_ITEMS, SITE, withBase } from '../data/site';
+import SoundControl from './SoundControl.astro';
 
 interface Props {
   activePath: '/' | '/work/' | '/writing/';
@@ -30,10 +31,7 @@ const { activePath } = Astro.props;
 
   <div class="head-meta">
     <span class="tz">{SITE.timezoneLabel}</span>
-    <span class="pill status-pill">
-      <i class="dot" aria-hidden="true"></i>
-      {SITE.statusLabel}
-    </span>
+    <SoundControl />
   </div>
 </header>
 
@@ -136,16 +134,22 @@ const { activePath } = Astro.props;
 
   @media (max-width: 960px) {
     .site-header {
-      grid-template-columns: auto 1fr;
+      grid-template-columns: auto 1fr auto;
+      gap: 14px;
     }
 
     nav {
-      justify-self: end;
-      gap: 22px;
+      justify-self: center;
+      gap: 20px;
+    }
+
+    .tz {
+      display: none;
     }
 
     .head-meta {
-      display: none;
+      justify-self: end;
+      gap: 0;
     }
   }
 

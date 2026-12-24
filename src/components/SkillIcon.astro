@@ -3,6 +3,9 @@ import {
   siOpenjdk,
   siCplusplus,
   siPython,
+  siJavascript,
+  siTypescript,
+  siAstro,
   siOpencode,
   siZedindustries,
   siGit,
@@ -22,6 +25,9 @@ type SkillIconKey =
   | 'java'
   | 'cplusplus'
   | 'python'
+  | 'javascript'
+  | 'typescript'
+  | 'astro'
   | 'opencode'
   | 'antigravity'
   | 'zed'
@@ -53,6 +59,9 @@ const simpleMap: Partial<Record<SkillIconKey, { path: string; color: string }>> 
   java: { path: siOpenjdk.path, color: '#F89820' },
   cplusplus: { path: siCplusplus.path, color: '#659AD2' },
   python: { path: siPython.path, color: '#FFD43B' },
+  javascript: { path: siJavascript.path, color: '#F7DF1E' },
+  typescript: { path: siTypescript.path, color: '#4A90E2' },
+  astro: { path: siAstro.path, color: '#C97BFF' },
   opencode: { path: siOpencode.path, color: '#E8ECF5' },
   zed: { path: siZedindustries.path, color: '#4C8DFF' },
   git: { path: siGit.path, color: '#F05032' },

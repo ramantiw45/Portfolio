@@ -91,17 +91,20 @@ export const SKILLS_ROW_ONE = [
   { label: 'Java', icon: 'java' },
   { label: 'C++', icon: 'cplusplus' },
   { label: 'Python', icon: 'python' },
-  { label: 'SQL', icon: 'sql' },
+  { label: 'JavaScript', icon: 'javascript' },
+  { label: 'TypeScript', icon: 'typescript' },
+  { label: 'Astro', icon: 'astro' },
   { label: 'HTML5', icon: 'html5' },
   { label: 'CSS', icon: 'css' },
+  { label: 'SQL', icon: 'sql' },
   { label: 'AWS', icon: 'aws' },
   { label: 'Azure', icon: 'azure' },
   { label: 'Linux', icon: 'linux' },
   { label: 'Git', icon: 'git' },
-  { label: 'GitHub', icon: 'github' },
 ] as const;
 
 export const SKILLS_ROW_TWO = [
+  { label: 'GitHub', icon: 'github' },
   { label: 'VS Code', icon: 'vscode' },
   { label: 'IntelliJ IDEA', icon: 'intellijidea' },
   { label: 'Eclipse', icon: 'eclipse' },

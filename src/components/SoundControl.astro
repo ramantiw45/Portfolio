@@ -1,0 +1,325 @@
+<button
+  type="button"
+  class="sound-toggle"
+  id="sound-toggle"
+  aria-pressed="false"
+  aria-label="Enable ambient sound"
+  title="Toggle subtle night-sky ambient sound & click chimes"
+>
+  <span class="eq" aria-hidden="true">
+    <i class="bar b1"></i>
+    <i class="bar b2"></i>
+    <i class="bar b3"></i>
+  </span>
+  <span class="sound-label" id="sound-label">Sound</span>
+</button>
+
+<script is:inline>
+  (() => {
+    const btn = document.getElementById('sound-toggle');
+    const label = document.getElementById('sound-label');
+    if (!btn || !label) return;
+
+    const STORAGE_KEY = 'portfolio-sound-enabled';
+    let ctx = null;
+    let ambientGain = null;
+    let isOn = false;
+    let initialized = false;
+    let noiseNode = null;
+    let oscillators = [];
+    let lfo = null;
+
+    // Gentle A-minor / C-major pentatonic starlight notes
+    const CHIME_NOTES = [523.25, 587.33, 659.25, 783.99, 880.0];
+
+    const ensureAudio = () => {
+      if (initialized) return true;
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return false;
+
+      ctx = new AudioCtx();
+
+      // Master ambient gain (kept very subtle)
+      ambientGain = ctx.createGain();
+      ambientGain.gain.value = 0;
+
+      // Breathing low-pass filter so the night drone feels like soft air
+      const lp = ctx.createBiquadFilter();
+      lp.type = 'lowpass';
+      lp.frequency.value = 185;
+      lp.Q.value = 0.7;
+
+      lfo = ctx.createOscillator();
+      const lfoDepth = ctx.createGain();
+      lfo.type = 'sine';
+      lfo.frequency.value = 0.065;
+      lfoDepth.gain.value = 55;
+      lfo.connect(lfoDepth);
+      lfoDepth.connect(lp.frequency);
+      lfo.start();
+
+      // Soft night-sky harmonic fifth bed (A1 + E2 + whisper A2)
+      const tones = [
+        { freq: 55.0, type: 'sine', gain: 0.28 },
+        { freq: 82.41, type: 'triangle', gain: 0.14 },
+        { freq: 110.0, type: 'sine', gain: 0.09 },
+      ];
+
+      tones.forEach((t) => {
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = t.type;
+        osc.frequency.value = t.freq;
+        g.gain.value = t.gain;
+        osc.connect(g);
+        g.connect(lp);
+        osc.start();
+        oscillators.push(osc);
+      });
+
+      // Whisper-soft filtered pink-ish breeze
+      const bufSize = ctx.sampleRate * 3;
+      const buf = ctx.createBuffer(1, bufSize, ctx.sampleRate);
+      const data = buf.getChannelData(0);
+      let lastOut = 0;
+      for (let i = 0; i < bufSize; i++) {
+        const white = Math.random() * 2 - 1;
+        data[i] = (lastOut + 0.02 * white) / 1.02;
+        lastOut = data[i];
+        data[i] *= 2.8;
+      }
+      noiseNode = ctx.createBufferSource();
+      noiseNode.buffer = buf;
+      noiseNode.loop = true;
+
+      const noiseFilter = ctx.createBiquadFilter();
+      noiseFilter.type = 'lowpass';
+      noiseFilter.frequency.value = 340;
+
+      const noiseGain = ctx.createGain();
+      noiseGain.gain.value = 0.06;
+
+      noiseNode.connect(noiseFilter);
+      noiseFilter.connect(noiseGain);
+      noiseGain.connect(ambientGain);
+      noiseNode.start();
+
+      lp.connect(ambientGain);
+      ambientGain.connect(ctx.destination);
+      initialized = true;
+      return true;
+    };
+
+    const playChime = (pitchBoost = 1) => {
+      if (!ctx || !isOn) return;
+      if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+
+      const now = ctx.currentTime;
+      const freq = CHIME_NOTES[Math.floor(Math.random() * CHIME_NOTES.length)] * pitchBoost;
+
+      const osc = ctx.createOscillator();
+      const overtone = ctx.createOscillator();
+      const env = ctx.createGain();
+      const filter = ctx.createBiquadFilter();
+
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, now);
+
+      overtone.type = 'sine';
+      overtone.frequency.setValueAtTime(freq * 1.5, now);
+
+      const ovGain = ctx.createGain();
+      ovGain.gain.value = 0.18;
+
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(1900, now);
+
+      env.gain.setValueAtTime(0.0001, now);
+      env.gain.linearRampToValueAtTime(0.042, now + 0.012);
+      env.gain.exponentialRampToValueAtTime(0.0001, now + 0.28);
+
+      osc.connect(filter);
+      overtone.connect(ovGain);
+      ovGain.connect(filter);
+      filter.connect(env);
+      env.connect(ctx.destination);
+
+      osc.start(now);
+      overtone.start(now);
+      osc.stop(now + 0.32);
+      overtone.stop(now + 0.32);
+    };
+
+    const setUI = (on) => {
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      btn.setAttribute('aria-label', on ? 'Mute ambient sound' : 'Enable ambient sound');
+      btn.classList.toggle('is-on', on);
+      label.textContent = on ? 'On' : 'Sound';
+    };
+
+    const enableSound = (chime = true) => {
+      if (!ensureAudio()) return;
+      if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+      isOn = true;
+      setUI(true);
+      const now = ctx.currentTime;
+      ambientGain.gain.cancelScheduledValues(now);
+      ambientGain.gain.setValueAtTime(ambientGain.gain.value, now);
+      ambientGain.gain.linearRampToValueAtTime(0.085, now + 1.2);
+      try {
+        localStorage.setItem(STORAGE_KEY, '1');
+      } catch {}
+      if (chime) playChime(1);
+    };
+
+    const disableSound = () => {
+      isOn = false;
+      setUI(false);
+      if (ctx && ambientGain) {
+        const now = ctx.currentTime;
+        ambientGain.gain.cancelScheduledValues(now);
+        ambientGain.gain.setValueAtTime(ambientGain.gain.value, now);
+        ambientGain.gain.linearRampToValueAtTime(0, now + 0.55);
+      }
+      try {
+        localStorage.setItem(STORAGE_KEY, '0');
+      } catch {}
+    };
+
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (isOn) disableSound();
+      else enableSound(true);
+    });
+
+    // Subtle click chime anywhere on the site while sound is enabled
+    document.addEventListener(
+      'pointerdown',
+      (e) => {
+        if (!isOn || e.button !== 0) return;
+        if (btn.contains(e.target)) return;
+        playChime(1);
+      },
+      { passive: true }
+    );
+
+    // If user previously opted in, arm it to resume gracefully on their first click
+    try {
+      if (localStorage.getItem(STORAGE_KEY) === '1') {
+        const resumeOnce = (e) => {
+          if (btn.contains(e.target)) return;
+          enableSound(false);
+        };
+        document.addEventListener('pointerdown', resumeOnce, { once: true, passive: true });
+      }
+    } catch {}
+  })();
+</script>
+
+<style>
+  .sound-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5.5px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--hair);
+    background: rgba(14, 18, 28, 0.72);
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    line-height: 1;
+    cursor: pointer;
+    white-space: nowrap;
+    transition:
+      color 0.2s var(--ease-out),
+      border-color 0.2s var(--ease-out),
+      background-color 0.2s var(--ease-out);
+  }
+
+  .sound-toggle:hover {
+    color: var(--ink);
+    border-color: var(--hair-2);
+    background: rgba(20, 26, 39, 0.88);
+  }
+
+  .sound-toggle.is-on {
+    color: var(--ink);
+    border-color: rgba(214, 222, 238, 0.32);
+    background: rgba(214, 222, 238, 0.08);
+  }
+
+  .eq {
+    display: inline-flex;
+    align-items: flex-end;
+    gap: 2px;
+    height: 10px;
+    width: 11px;
+  }
+
+  .bar {
+    display: block;
+    width: 2px;
+    border-radius: 999px;
+    background: currentColor;
+    opacity: 0.65;
+    transition: opacity 0.2s var(--ease-out);
+  }
+
+  .b1 {
+    height: 3.5px;
+  }
+
+  .b2 {
+    height: 6.5px;
+  }
+
+  .b3 {
+    height: 4.5px;
+  }
+
+  @keyframes eq-pulse {
+    0%,
+    100% {
+      transform: scaleY(0.55);
+    }
+    50% {
+      transform: scaleY(1.25);
+    }
+  }
+
+  .sound-toggle.is-on .bar {
+    opacity: 1;
+    transform-origin: bottom center;
+  }
+
+  .sound-toggle.is-on .b1 {
+    animation: eq-pulse 1.5s ease-in-out infinite;
+  }
+
+  .sound-toggle.is-on .b2 {
+    animation: eq-pulse 1.2s ease-in-out 0.2s infinite;
+  }
+
+  .sound-toggle.is-on .b3 {
+    animation: eq-pulse 1.7s ease-in-out 0.35s infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sound-toggle.is-on .bar {
+      animation: none;
+    }
+  }
+
+  @media (max-width: 960px) {
+    .sound-label {
+      display: none;
+    }
+
+    .sound-toggle {
+      padding: 6.5px 8px;
+    }
+  }
+</style>
