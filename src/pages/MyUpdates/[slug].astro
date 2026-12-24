@@ -4,6 +4,7 @@ import ArrowIcon from '../../components/ArrowIcon.astro';
 import { SITE, withBase } from '../../data/site';
 import {
   cleanVideoTitle,
+  formatDateTime,
   formatShortDate,
   getAllCourses,
   getCourseStats,
@@ -27,14 +28,14 @@ const orderedVideos = [...course.videos].sort((a, b) => a.number - b.number);
 ---
 
 <BaseLayout
-  title={`${course.title} — Study Log — ${SITE.name}`}
+  title={`${course.title} — Updates — ${SITE.name}`}
   description={`Study log and notes from ${course.title} (${course.channel}): ${stats.watched} of ${stats.total} lectures watched.`}
-  activePath=""
+  activePath="/MyUpdates/"
 >
   <section class="course-hero">
     <div class="crumbs">
-      <a class="uline" href={withBase('/learning/')}>
-        <span>All courses</span>
+      <a class="uline" href={withBase('/MyUpdates/')}>
+        <span>Updates</span>
       </a>
       <span class="sep" aria-hidden="true">/</span>
       <span class="current">{course.slug}</span>
@@ -128,7 +129,7 @@ const orderedVideos = [...course.videos].sort((a, b) => a.number - b.number);
               </a>
               {video.watchedAt && (
                 <time class="v-date tabular" datetime={video.watchedAt}>
-                  Watched {formatShortDate(video.watchedAt)}
+                  Completed {formatDateTime(video.watchedAt)}
                 </time>
               )}
               {hasNote && <p class="v-note">{video.note}</p>}

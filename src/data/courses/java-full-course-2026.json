@@ -7,7 +7,7 @@
   "status": "active",
   "startedAt": "2026-12-24",
   "completedAt": "",
-  "lastUpdated": "2026-12-24",
+  "lastUpdated": "2026-12-24T17:51:03.000Z",
   "currentVideoNumber": 42,
   "videos": [
     {
@@ -385,7 +385,7 @@
       "title": "Parallel Streams in Java Explained | Primitive Optional Classes | Java Full Course #42",
       "url": "https://www.youtube.com/watch?v=zrtVQ1ev_0w&list=PLQEaRBV9gAFsR15tNo2QLF9d2qc-c018p",
       "watched": true,
-      "watchedAt": "2026-12-24",
+      "watchedAt": "2026-12-24T17:51:03.000Z",
       "note": ""
     },
     {

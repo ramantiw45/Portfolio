@@ -58,9 +58,35 @@ export function getLatestWatched(course: Course, limit = 5): CourseVideo[] {
 
 export function formatShortDate(isoDate?: string): string {
   if (!isoDate) return '';
-  const d = new Date(`${isoDate}T00:00:00`);
+  const hasTime = isoDate.includes('T');
+  const d = new Date(hasTime ? isoDate : `${isoDate}T00:00:00Z`);
   if (Number.isNaN(d.getTime())) return isoDate;
-  return d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+  return d.toLocaleDateString('en-GB', {
+    day: '2-digit',
+    month: 'short',
+    year: 'numeric',
+    timeZone: 'Asia/Kolkata',
+  });
+}
+
+export function formatDateTime(isoDate?: string): string {
+  if (!isoDate) return '';
+  if (!isoDate.includes('T')) return formatShortDate(isoDate);
+  const d = new Date(isoDate);
+  if (Number.isNaN(d.getTime())) return isoDate;
+  const datePart = d.toLocaleDateString('en-GB', {
+    day: '2-digit',
+    month: 'short',
+    year: 'numeric',
+    timeZone: 'Asia/Kolkata',
+  });
+  const timePart = d.toLocaleTimeString('en-US', {
+    hour: 'numeric',
+    minute: '2-digit',
+    hour12: true,
+    timeZone: 'Asia/Kolkata',
+  });
+  return `${datePart} · ${timePart} IST`;
 }
 
 export function cleanVideoTitle(title: string): string {

@@ -3,11 +3,23 @@ import { SITE, withBase } from '../data/site';
 import ArrowIcon from './ArrowIcon.astro';
 
 interface Props {
-  activePath: '/' | '/work/' | '/writing/' | '';
+  activePath: '/' | '/work/' | '/MyUpdates/' | '/writing/' | '';
 }
 
 const { activePath } = Astro.props;
 const contactHref = activePath === '/' ? '#contact' : `${withBase('/')}#contact`;
+const now = new Date();
+const lastUpdatedLabel = `${now.toLocaleDateString('en-GB', {
+  day: '2-digit',
+  month: 'short',
+  year: 'numeric',
+  timeZone: 'Asia/Kolkata',
+})} · ${now.toLocaleTimeString('en-US', {
+  hour: 'numeric',
+  minute: '2-digit',
+  hour12: true,
+  timeZone: 'Asia/Kolkata',
+})} IST`;
 ---
 
 <footer class="site-footer">
@@ -17,6 +29,7 @@ const contactHref = activePath === '/' ? '#contact' : `${withBase('/')}#contact`
       <ul>
         <li><a href={withBase('/')}>About</a></li>
         <li><a href={withBase('/work/')}>Work</a></li>
+        <li><a href={withBase('/MyUpdates/')}>Updates</a></li>
         <li><a href={withBase('/writing/')}>Writing</a></li>
         <li><a href={contactHref}>Contact</a></li>
       </ul>
@@ -59,7 +72,11 @@ const contactHref = activePath === '/' ? '#contact' : `${withBase('/')}#contact`
   </div>
 
   <div class="foot-bar">
-    <span>{SITE.copyright}</span>
+    <span class="foot-meta">
+      <span>{SITE.copyright}</span>
+      <span class="foot-sep" aria-hidden="true">·</span>
+      <span class="tabular">Last updated {lastUpdatedLabel}</span>
+    </span>
     <a class="uline back-top" href="#top">
       <span>Back to top</span>
       <ArrowIcon name="up" size={10} />
@@ -131,7 +148,7 @@ const contactHref = activePath === '/' ? '#contact' : `${withBase('/')}#contact`
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 16px;
+    gap: 10px 18px;
     flex-wrap: wrap;
     margin-top: 24px;
     padding-top: 16px;
@@ -140,6 +157,17 @@ const contactHref = activePath === '/' ? '#contact' : `${withBase('/')}#contact`
     font-size: 11px;
     letter-spacing: 0.05em;
     color: var(--muted);
+  }
+
+  .foot-meta {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px 10px;
+  }
+
+  .foot-sep {
+    color: var(--faint);
   }
 
   .back-top {

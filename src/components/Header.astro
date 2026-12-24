@@ -2,7 +2,7 @@
 import { NAV_ITEMS, SITE, withBase } from '../data/site';
 
 interface Props {
-  activePath: '/' | '/work/' | '/writing/' | '';
+  activePath: '/' | '/work/' | '/MyUpdates/' | '/writing/' | '';
 }
 
 const { activePath } = Astro.props;
@@ -152,19 +152,19 @@ const { activePath } = Astro.props;
   @media (max-width: 480px) {
     .site-header {
       height: 54px;
-      gap: 12px;
+      gap: 10px;
     }
 
     .brand {
-      font-size: 20px;
+      font-size: 19px;
     }
 
     nav {
-      gap: 16px;
+      gap: 12px;
     }
 
     nav a {
-      font-size: 13px;
+      font-size: 12.5px;
     }
   }
 </style>

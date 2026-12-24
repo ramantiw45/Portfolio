@@ -15,6 +15,7 @@ import {
 } from '../data/site';
 import {
   cleanVideoTitle,
+  formatDateTime,
   getActiveCourse,
   getCompletedCourses,
   getCourseStats,
@@ -146,8 +147,8 @@ const completedCourses = getCompletedCourses();
               {activeStats.watched} / {activeStats.total} · {activeStats.percent}%
             </span>
           )}
-          <a class="uline" href={withBase('/learning/')}>
-            <span>All courses</span>
+          <a class="uline" href={withBase('/MyUpdates/')}>
+            <span>All updates</span>
             <ArrowIcon name="right" size={10} />
           </a>
         </div>
@@ -157,12 +158,12 @@ const completedCourses = getCompletedCourses();
         <div class="study-card">
           <div class="study-head">
             <div>
-              <a class="study-course-title" href={withBase(`/learning/${activeCourse.slug}/`)}>
+              <a class="study-course-title" href={withBase(`/MyUpdates/${activeCourse.slug}/`)}>
                 {activeCourse.title}
               </a>
               <p class="study-channel">{activeCourse.channel} · Latest 5 lectures</p>
             </div>
-            <a class="uline study-notes-link" href={withBase(`/learning/${activeCourse.slug}/`)}>
+            <a class="uline study-notes-link" href={withBase(`/MyUpdates/${activeCourse.slug}/`)}>
               <span>Full log &amp; notes</span>
               <ArrowIcon name="right" size={10} />
             </a>
@@ -185,6 +186,11 @@ const completedCourses = getCompletedCourses();
                   >
                     {cleanVideoTitle(video.title)}
                   </a>
+                  {video.watchedAt && (
+                    <time class="study-video-time tabular" datetime={video.watchedAt}>
+                      Completed {formatDateTime(video.watchedAt)}
+                    </time>
+                  )}
                   {video.note && video.note.trim() && (
                     <p class="study-video-note">{video.note}</p>
                   )}
@@ -209,7 +215,7 @@ const completedCourses = getCompletedCourses();
           <span class="completed-label">Completed</span>
           <div class="completed-links">
             {completedCourses.map((course) => (
-              <a class="uline" href={withBase(`/learning/${course.slug}/`)}>
+              <a class="uline" href={withBase(`/MyUpdates/${course.slug}/`)}>
                 <span>{course.title}</span>
                 <ArrowIcon name="right" size={10} />
               </a>
@@ -824,6 +830,13 @@ const completedCourses = getCompletedCourses();
 
   .study-video-title:hover {
     color: var(--white);
+  }
+
+  .study-video-time {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.04em;
+    color: var(--faint);
   }
 
   .study-video-note {

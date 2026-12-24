@@ -5,6 +5,7 @@ const COURSES_DIR = path.resolve(process.cwd(), 'src/data/courses');
 fs.mkdirSync(COURSES_DIR, { recursive: true });
 
 const TODAY = new Date().toISOString().slice(0, 10);
+const NOW_ISO = new Date().toISOString();
 
 function extractPlaylistId(input) {
   if (!input) return '';
@@ -134,11 +135,11 @@ try {
     if (!video) throw new Error(`Video #${videoNumber} not found in ${slug} (1–${course.videos.length}).`);
 
     video.watched = true;
-    video.watchedAt = TODAY;
+    video.watchedAt = NOW_ISO;
     if (noteArg && noteArg.trim() && noteArg.trim() !== '_No response_') {
       video.note = noteArg.trim();
     }
-    course.lastUpdated = TODAY;
+    course.lastUpdated = NOW_ISO;
     course.currentVideoNumber = Math.max(course.currentVideoNumber || 0, videoNumber);
 
     const allWatched = course.videos.every((v) => v.watched);
@@ -162,15 +163,15 @@ try {
     const video = course.videos.find((v) => v.number === videoNumber);
     if (!video) throw new Error(`Video #${videoNumber} not found in ${slug}.`);
     video.note = noteText === '_No response_' ? '' : noteText;
-    course.lastUpdated = TODAY;
+    course.lastUpdated = NOW_ISO;
     saveCourse(file, course);
     console.log(`Updated note on #${video.number}: ${video.title}`);
   } else if (cmd === 'complete') {
     const slug = args[1] || process.env.COURSE_SLUG || resolveActiveSlug();
     const { file, course } = loadCourse(slug);
     course.status = 'completed';
-    course.completedAt = TODAY;
-    course.lastUpdated = TODAY;
+    course.completedAt = NOW_ISO;
+    course.lastUpdated = NOW_ISO;
     saveCourse(file, course);
     console.log(`Marked ${slug} as completed.`);
     printSummary(course);

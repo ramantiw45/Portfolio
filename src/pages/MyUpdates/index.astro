@@ -10,12 +10,12 @@ const completedCourses = courses.filter((c) => c.status === 'completed');
 ---
 
 <BaseLayout
-  title={`Learning — ${SITE.name}`}
+  title={`Updates — ${SITE.name}`}
   description="Courses and YouTube playlists Raman Tiwari is studying, complete with progress and written takeaways."
-  activePath=""
+  activePath="/MyUpdates/"
 >
   <section class="page-intro">
-    <h1>Learning</h1>
+    <h1>Updates</h1>
     <p class="intro-copy">
       Courses and playlists I'm working through, with progress and short notes on what clicked. Click
       any course to read the full log.
@@ -35,7 +35,7 @@ const completedCourses = courses.filter((c) => c.status === 'completed');
         {activeCourses.map((course) => {
           const stats = getCourseStats(course);
           return (
-            <a class="course-card" href={withBase(`/learning/${course.slug}/`)}>
+            <a class="course-card" href={withBase(`/MyUpdates/${course.slug}/`)}>
               <div class="card-top">
                 <span class="pill">
                   <i class="dot" aria-hidden="true"></i>
@@ -85,7 +85,7 @@ const completedCourses = courses.filter((c) => c.status === 'completed');
         {completedCourses.map((course) => {
           const stats = getCourseStats(course);
           return (
-            <a class="course-card" href={withBase(`/learning/${course.slug}/`)}>
+            <a class="course-card" href={withBase(`/MyUpdates/${course.slug}/`)}>
               <div class="card-top">
                 <span class="pill">Completed</span>
                 <span class="progress-text tabular">
