@@ -9,15 +9,19 @@ Personal static portfolio built with **Astro** for **Raman Tiwari** (Computer En
 
 ---
 
-## Pages
+## Pages & Routes
 
 | Route | Purpose |
 |---|---|
-| `/` | **About (landing)** — portrait, tagline, two-column About bio with key facts, dual colored-logo skills & tools marquees, stacked `My Work` list (`01`–`04`, live + GitHub links), measured readings panel, `Writing` list, and contact band. |
-| `/work/` | Expanded equal-weight 2×2 view of all four live projects with stack details, honest-systems constraints, four measured readings each, live links, and source repository links. |
-| `/writing/` | Editable static list seeded with three published DEV posts (no embedded widgets or runtime fetching). |
-| `/MyUpdates/` | Overview of active and completed YouTube courses with progress bars and note counts. |
-| `/MyUpdates/[slug]/` | Full per-course lecture log with filters (**Watched**, **With notes**, **All**), exact completion date/time (`#42` onward), YouTube links, and written takeaways. |
+| `/` | **About (landing)** — multilingual greeting intro (`नमस्ते → Hello → …`), circular portrait, tagline, two-column justified About bio with key facts and click-to-copy email, **Currently studying** (latest 5 lectures), **Skills & Tools** (dual colored-logo marquees + categorized **View all** modal), stacked **My Work** list (`01`–`04`), measured readings panel, **Writing** list, and contact band with in-page **Say hi** card. |
+| `/work/` | Expanded equal-weight 2×2 view of all four live projects with honest-systems constraints, tech stack, four measured readings each, live links, and GitHub repository links. |
+| `/MyUpdates/` | Overview of active and completed YouTube courses with progress bars, note counts, and latest update dates. |
+| `/MyUpdates/[slug]/` | Full per-course lecture log (newest-logged first) with filters (**Watched**, **With notes**, **All**), IST completion timestamps (`#42` onward), optional X post links, YouTube links, and written takeaways. |
+| `/writing/` | Editable static archive of three published DEV articles (no embedded widgets or runtime fetching). |
+| `/404.html` | Custom Night Cairn 404 page (`noindex, nofollow`). |
+| `/sitemap.xml` | Automatically generated XML sitemap covering all routes and course pages. |
+| `/robots.txt` | Crawler directives pointing to `https://ramantiwari.me/sitemap.xml`. |
+| `/site.webmanifest` | Web app manifest for clean mobile and search branding. |
 
 ---
 
@@ -42,27 +46,29 @@ All four projects carry equal visual weight and link directly to both their live
 
 ---
 
-## Tech Stack & Design System
+## Tech Stack, Design & SEO
 
-- **Framework:** [Astro](https://astro.build/) v5 (`output: 'static'`, `site: 'https://ramantiwari.me'`, `base: '/'`)
-- **Typography (self-hosted via `@fontsource`):** `Instrument Serif`, `DM Sans`, `IBM Plex Mono`
+- **Framework:** [Astro](https://astro.build/) v5 (`output: 'static'`, `site: 'https://ramantiwari.me'`, `base: '/'`, `trailingSlash: 'always'`)
+- **Typography (self-hosted via `@fontsource`):** `Instrument Serif`, `DM Sans`, `IBM Plex Mono` (zero external font requests)
 - **Icons:** Inline SVGs — 19 logos from `simple-icons` (dev dependency) + 6 custom colored vector marks (AWS, Azure, SQL, VS Code, Groq, Antigravity)
-- **Visual & audio language (`Night Cairn`):** Deep blue-black sky gradient leaning toward black (`#07090f` → `#0c101a` → `#111726`), twinkling starfield, layered distant ridges with horizon mist, translucent hairline panels, dual opposite-direction marquees (`25` tools), scroll progress hairline, scroll reveals, subtle starlight click ripples, and a delicate Web Audio click chime (zero external audio files).
-- **Accessibility & performance:** WCAG AA contrast, semantic HTML, keyboard focus outlines, skip link, full `prefers-reduced-motion: reduce` support, zero runtime font/icon CDN calls, zero third-party trackers.
+- **Visual language (`Night Cairn`):** Deep blue-black sky gradient (`#07090f` → `#0c101a` → `#111726`), twinkling starfield, layered ridges with horizon mist, translucent hairline panels, dual opposite-direction **Skills & Tools** marquees (`25` tools + categorized **View all** modal), scroll progress hairline, scroll reveals, and subtle starlight click ripples (silent — no audio).
+- **Contact & counter:** In-page `Say hi` `<dialog>` powered by **FormSubmit** AJAX (`work.ramantiwari@gmail.com`) and a lightweight session-deduplicated footer visit counter via **Abacus** (`abacus.jasoncameron.dev`, degrades silently if blocked). No advertising or behavioral trackers.
+- **SEO & discoverability:** Canonical URLs, Open Graph (`1200×630` card), Twitter Cards, `site.webmanifest`, `robots.txt`, dynamic `sitemap.xml`, `noindex, nofollow` on `404.html`, and structured **JSON-LD** (`Person`, `WebSite`, `ProfilePage`, `CollectionPage`, `ItemList`, `SoftwareSourceCode`, `BlogPosting`, `Course`, `BreadcrumbList`).
+- **Accessibility:** WCAG AA contrast, semantic HTML, keyboard focus outlines, skip link, accessible native `<dialog>` modals with focus restoration, and full `prefers-reduced-motion: reduce` support.
 
-See [DESIGN.md](./DESIGN.md) for the complete color, type, and layout specification.
+See [DESIGN.md](./DESIGN.md) for the complete color, typography, layout, and component specification.
 
 ---
 
 ## Local Development
 
-**Prerequisites:** Node.js 20+ (built and tested on Node 24) and npm.
+**Prerequisites:** Node.js 20+ (built and deployed on Node 24) and npm.
 
 ```bash
 # Install dependencies
 npm install
 
-# Start local dev server
+# Start local dev server (http://localhost:4321/)
 npm run dev
 
 # Build static production output to ./dist/
@@ -72,39 +78,56 @@ npm run build
 npm run preview
 ```
 
-> The local preview runs at `http://localhost:4321/`.
-
 ---
 
 ## Project Structure
 
 ```text
 .
-├── .github/workflows/deploy.yml   # GitHub Actions Pages deployment
+├── .github/
+│   ├── ISSUE_TEMPLATE/study-log.yml   # Mobile GitHub Issue form for logging study progress
+│   └── workflows/
+│       ├── deploy.yml                 # GitHub Actions Pages build & deploy (Node 24)
+│       └── study-log.yml              # Automated issue-to-JSON study logger (actor-locked)
 ├── public/
-│   ├── favicon.svg
+│   ├── CNAME                          # Custom domain binding (ramantiwari.me)
+│   ├── favicon.svg                    # Geometric R. monogram favicon
+│   ├── robots.txt                     # Search crawler directives
+│   ├── site.webmanifest               # Web app manifest
 │   └── images/
-│       ├── og.png                 # 1200×630 Open Graph / social preview card
-│       └── raman-avatar.jpg       # Optimized 384×384 portrait (~28 KB)
+│       ├── og.png                     # 1200×630 Open Graph / social preview card
+│       └── raman-avatar.jpg           # Optimized 384×384 circular portrait (~28 KB)
+├── scripts/
+│   ├── study-log.mjs                  # CLI for managing courses, videos, notes & X links
+│   └── study-menu.mjs                 # Interactive menu invoked by log-study.bat
 ├── src/
 │   ├── components/
-│   │   ├── ArrowIcon.astro        # Shared crisp SVG arrows
-│   │   ├── Footer.astro           # Shared 3-column footer (Site / Elsewhere / Direct)
-│   │   ├── Header.astro           # Shared header & active nav
-│   │   ├── ProjectCard.astro      # Equal-weight project cards (/work/)
-│   │   ├── SayHiModal.astro       # In-page message card wired to FormSubmit
-│   │   ├── SkillIcon.astro        # Inline colored SVG logos (25 tools)
-│   │   └── SoundControl.astro     # Subtle Web Audio click chime
-│   ├── data/site.ts               # Single source of truth for copy, links, projects, writing
-│   ├── layouts/BaseLayout.astro   # HTML shell, sky/ridges, scroll & click micro-interactions
+│   │   ├── ArrowIcon.astro            # Crisp inline SVG arrows
+│   │   ├── Footer.astro               # Shared 3-column footer + last-updated + visit counter
+│   │   ├── GreetingIntro.astro        # Multilingual preloader on /
+│   │   ├── Header.astro               # Shared header & active nav (About / Work / Updates / Writing)
+│   │   ├── ProjectCard.astro          # Equal-weight project cards (/work/)
+│   │   ├── SayHiModal.astro           # In-page contact dialog wired to FormSubmit
+│   │   ├── SkillIcon.astro            # Inline colored SVG logos (25 tools)
+│   │   └── SkillsModal.astro          # Categorized Skills & Tools dialog (6 categories)
+│   ├── data/
+│   │   ├── courses/                   # Per-course JSON logs (57 lectures seeded)
+│   │   ├── learning.ts                # Course loader, dedupe, IST date/time formatters
+│   │   └── site.ts                    # Single source of truth for copy, links, skills, projects, writing
+│   ├── layouts/BaseLayout.astro       # HTML shell, SEO/JSON-LD, sky/ridges, scroll & click FX
 │   ├── pages/
-│   │   ├── 404.astro              # Custom Night Cairn 404 page
-│   │   ├── index.astro            # Home = About landing
-│   │   ├── work/index.astro       # Expanded projects view
-│   │   └── writing/index.astro    # DEV writing archive
-│   └── styles/global.css          # Tokens, atmosphere, typography, animations
-├── astro.config.mjs               # Static output + GitHub Pages site/base
-├── DESIGN.md                      # Design system documentation
+│   │   ├── 404.astro                  # Custom noindex 404 page
+│   │   ├── index.astro                # Home = About landing
+│   │   ├── sitemap.xml.ts             # Static XML sitemap generator
+│   │   ├── MyUpdates/
+│   │   │   ├── index.astro            # Course overview
+│   │   │   └── [slug].astro           # Per-course lecture log with filters
+│   │   ├── work/index.astro           # Expanded equal-weight projects view
+│   │   └── writing/index.astro        # DEV writing archive
+│   └── styles/global.css              # Design tokens, atmosphere, typography, animations
+├── astro.config.mjs                   # Static output + https://ramantiwari.me config
+├── DESIGN.md                          # Design system documentation
+├── log-study.bat                      # Double-click Windows launcher for daily study logs
 └── package.json
 ```
 
@@ -112,33 +135,25 @@ npm run preview
 
 ## Daily Study Log Workflow
 
-The **Currently studying** section on `/` automatically displays your latest **5 watched videos** plus progress for the active course (`src/data/courses/<slug>.json`). Completed courses automatically appear on `/MyUpdates/` and `/MyUpdates/<slug>/` with every lecture, completion timestamp (IST), and note you wrote.
+The **Currently studying** section on `/` displays progress and the **latest 5 watched lectures** for the active course (`src/data/courses/<slug>.json`). Completed courses move automatically to the Completed strip on `/` and `/MyUpdates/`, while every lecture log sorts newest-logged first on `/MyUpdates/<slug>/` with duplicate-entry protection across every method.
 
-### Option 1 — From your phone or browser (GitHub Issue)
+### Option 1 — Mobile or browser (GitHub Issue)
 1. Open the repo on GitHub → **Issues → New issue → Log Study Progress**.
-2. Choose **Action** (`log`, `note`, or `complete`), enter the **Video number**, and optionally write **What I learned today**.
-3. Submit the issue. `.github/workflows/study-log.yml` (restricted strictly to `@ramantiw45`) updates the course JSON, commits to `main`, closes the issue with a confirmation comment, and triggers a fresh Pages deploy.
+2. Choose **Action** (`log`, `note`, or `complete`), enter the **Video number**, and optionally add **What I learned today** and an **X post URL**.
+3. Submit the issue. `.github/workflows/study-log.yml` (restricted strictly to `@ramantiw45`) updates the course JSON, commits to `main`, closes the issue with a confirmation comment, and triggers a Pages redeploy.
 
-### Option 2 — Double-click launcher (Windows, no commands needed)
-Double-click **`log-study.bat`** in the project root folder. An interactive menu opens showing your active course and next unwatched lecture, lets you:
-1. Log a new completed video (blocks duplicates automatically, optional note & X post link)
-2. Add or update a note on a video
-3. Attach or update an X post link
-4. Check status / mark course completed / start a new YouTube playlist course
-5. Optionally commit & push directly to GitHub to publish live
+### Option 2 — Windows double-click launcher (no commands)
+Double-click **`log-study.bat`** in the project root folder. An interactive menu lets you log a completed lecture, add/edit notes, attach an X post link, check progress, complete or start a course, and optionally push live to GitHub.
 
-### Option 3 — From your terminal (`npm run study`)
+### Option 3 — Terminal (`npm run study`)
 ```bash
 # Check progress across all courses
 npm run study -- status
 
-# Mark video #43 watched today (no note)
-npm run study -- log 43
-
-# Mark video #43 watched with a short takeaway and optional X post link
+# Mark video #43 watched today (with optional note and X post link)
 npm run study -- log 43 "Checked exceptions force explicit recovery paths." --x "https://x.com/ramantiw45/status/..."
 
-# Add or edit a note (and/or X post link) on an already-watched video
+# Add or update a note and/or X link on an already-watched video
 npm run study -- note 42 "Parallel streams share the common ForkJoinPool." --x "https://x.com/ramantiw45/status/..."
 
 # Attach or update just the X post link on a video
@@ -147,7 +162,7 @@ npm run study -- post 42 "https://x.com/ramantiw45/status/..."
 # Mark the active course completed
 npm run study -- complete
 
-# Start a brand-new course (e.g. Spring Boot) directly from its YouTube playlist
+# Start a new course directly from its YouTube playlist URL
 npm run study -- add spring-boot "https://www.youtube.com/playlist?list=..."
 
 # Re-sync playlist titles/count if new videos are added
@@ -156,14 +171,17 @@ npm run study -- sync java-full-course-2026
 
 ---
 
-## Deployment (GitHub Pages)
+## Deployment (Custom Domain + GitHub Pages)
 
-1. Push changes to the `main` branch of `https://github.com/ramantiw45/Portfolio`.
-2. In the repository on GitHub, ensure **Settings → Pages → Build and deployment → Source** is set to **GitHub Actions**.
-3. The workflow in `.github/workflows/deploy.yml` builds the Astro static bundle (with `public/CNAME`) and deploys it to:
-   **https://ramantiwari.me**
+1. Push commits to `main` on `https://github.com/ramantiw45/Portfolio`.
+2. GitHub Pages is configured with **Source: GitHub Actions**, custom domain **`ramantiwari.me`** (`public/CNAME`), approved TLS certificate (covering `ramantiwari.me` and `www.ramantiwari.me`), and **Enforce HTTPS** enabled.
+3. `.github/workflows/deploy.yml` builds the Astro static output on Node 24 and publishes it to **https://ramantiwari.me**.
 
-All internal links and asset paths route through `withBase()` in `src/data/site.ts`, so changing `base` in `astro.config.mjs` (for example, to `'/'` with a custom domain) updates every route automatically.
+DNS records configured at Namecheap (**Advanced DNS**):
+- `A` `@` → `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
+- `CNAME` `www` → `ramantiw45.github.io.`
+
+All internal links and asset paths route through `withBase()` in `src/data/site.ts`.
 
 ---
 

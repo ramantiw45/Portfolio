@@ -359,8 +359,8 @@ const homeStructuredData = {
     </div>
   </section>
 
-  <section class="work-section" aria-labelledby="my-work-heading" data-reveal>
-    <div class="sec-head">
+  <section class="work-section" aria-labelledby="my-work-heading">
+    <div class="sec-head" data-reveal>
       <h2 id="my-work-heading">My Work</h2>
       <div class="sec-meta">
         <span>Four live projects, equal weight</span>
@@ -374,7 +374,7 @@ const homeStructuredData = {
       {PROJECTS.map((project, idx) => (
         <article
           class="work-row"
-          style={`--reveal-delay: ${idx * 65}ms;`}
+          style={`--reveal-delay: ${idx * 55}ms;`}
           data-reveal
         >
           <div class="work-row-meta">
@@ -818,9 +818,9 @@ const homeStructuredData = {
     display: flex;
     align-items: baseline;
     justify-content: space-between;
-    gap: 14px 20px;
+    gap: 10px 20px;
     flex-wrap: wrap;
-    margin-bottom: 14px;
+    margin-bottom: 16px;
   }
 
   .study-course-title {

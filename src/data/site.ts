@@ -55,7 +55,6 @@ export const SITE = {
   ],
   email: 'work.ramantiwari@gmail.com',
   emailHref: 'mailto:work.ramantiwari@gmail.com',
-  sayHiHref: 'mailto:work.ramantiwari@gmail.com?subject=Hi%20Raman',
   githubUrl: 'https://github.com/ramantiw45',
   xUrl: 'https://x.com/ramantiw45',
   linkedinUrl: 'https://linkedin.com/in/ramantiw45',

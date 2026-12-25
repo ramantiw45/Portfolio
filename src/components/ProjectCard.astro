@@ -48,7 +48,11 @@ const { project, variant = 'compact' } = Astro.props;
     {variant === 'detailed' && (
       <>
         <p class="constraint">{project.constraint}</p>
-        <p class="stack">{project.stack}</p>
+        <ul class="stack" aria-label="Technology stack">
+          {project.stack.split(' · ').map((item) => (
+            <li>{item}</li>
+          ))}
+        </ul>
       </>
     )}
   </div>
@@ -229,13 +233,25 @@ const { project, variant = 'compact' } = Astro.props;
   }
 
   .stack {
-    margin-top: 4px;
+    list-style: none;
+    margin: 6px 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px 10px;
     font-family: var(--mono);
     font-size: 11px;
-    line-height: 1.6;
+    line-height: 1.45;
     letter-spacing: 0.01em;
     color: var(--faint);
-    text-wrap: balance;
+  }
+
+  .stack li {
+    padding: 2px 7px;
+    border: 1px solid var(--hair);
+    border-radius: 5px;
+    background: rgba(195, 208, 232, 0.03);
+    white-space: nowrap;
   }
 
   .figs {
@@ -276,6 +292,8 @@ const { project, variant = 'compact' } = Astro.props;
   @media (prefers-reduced-motion: reduce) {
     .project-card,
     .project-card::before,
+    .repo-link,
+    .repo-link :global(.icon),
     .open-link,
     .open-link :global(.icon),
     .name a {
