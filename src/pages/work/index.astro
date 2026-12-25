@@ -3,12 +3,36 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
 import ArrowIcon from '../../components/ArrowIcon.astro';
 import { PROJECTS, SITE, withBase } from '../../data/site';
+const workStructuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: `Work — ${SITE.name}`,
+  url: `${SITE.url}/work/`,
+  description:
+    'Four live projects by Raman Tiwari — DocSpecs, Udhaar Book, Sloth Ledger, and Sill — presented with equal weight and real measured figures.',
+  mainEntity: {
+    '@type': 'ItemList',
+    itemListElement: PROJECTS.map((project, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      item: {
+        '@type': 'SoftwareSourceCode',
+        name: project.name,
+        description: project.summary,
+        url: project.liveUrl,
+        codeRepository: project.repoUrl,
+        author: { '@type': 'Person', name: SITE.name, url: `${SITE.url}/` },
+      },
+    })),
+  },
+};
 ---
 
 <BaseLayout
   title={`Work — ${SITE.name}`}
   description="Four live projects by Raman Tiwari — DocSpecs, Udhaar Book, Sloth Ledger, and Sill — presented with equal weight and real measured figures."
   activePath="/work/"
+  structuredData={workStructuredData}
 >
   <section class="page-intro">
     <h1>Work</h1>

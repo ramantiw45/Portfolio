@@ -18,11 +18,23 @@ interface Props {
   title: string;
   description?: string;
   activePath: '/' | '/work/' | '/MyUpdates/' | '/writing/' | '';
+  noindex?: boolean;
+  ogType?: 'website' | 'profile';
+  structuredData?: Record<string, unknown> | Array<Record<string, unknown>>;
 }
 
-const { title, description = SITE.description, activePath } = Astro.props;
-const canonicalUrl = new URL(Astro.url.pathname, Astro.site || 'https://ramantiwari.me').toString();
-const ogImageUrl = new URL(withBase('/images/og.png'), Astro.site || 'https://ramantiwari.me').toString();
+const {
+  title,
+  description = SITE.description,
+  activePath,
+  noindex = false,
+  ogType = 'website',
+  structuredData,
+} = Astro.props;
+const siteOrigin = Astro.site || SITE.url;
+const canonicalUrl = new URL(Astro.url.pathname, siteOrigin).toString();
+const ogImageUrl = new URL(withBase('/images/og.png'), siteOrigin).toString();
+const structuredDataJson = structuredData ? JSON.stringify(structuredData) : '';
 ---
 
 <!doctype html>
@@ -32,21 +44,33 @@ const ogImageUrl = new URL(withBase('/images/og.png'), Astro.site || 'https://ra
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta name="author" content={SITE.name} />
+    <meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large'} />
     <meta name="theme-color" content="#090C14" />
     <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
-    <link rel="canonical" href={canonicalUrl} />
+    <link rel="manifest" href={withBase('/site.webmanifest')} />
+    <link rel="sitemap" type="application/xml" href={withBase('/sitemap.xml')} />
+    {!noindex && <link rel="canonical" href={canonicalUrl} />}
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:locale" content="en_IN" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:type" content={ogType} />
+    {!noindex && <meta property="og:url" content={canonicalUrl} />}
     <meta property="og:image" content={ogImageUrl} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Raman Tiwari — Peeling back abstractions to build better software." />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content={SITE.handle} />
+    <meta name="twitter:creator" content={SITE.handle} />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageUrl} />
+    <meta name="twitter:image:alt" content="Raman Tiwari — Peeling back abstractions to build better software." />
+    {structuredDataJson && (
+      <script type="application/ld+json" set:html={structuredDataJson} />
+    )}
     <slot name="head" />
   </head>
   <body id="top">

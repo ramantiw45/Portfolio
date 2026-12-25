@@ -2,12 +2,36 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ArrowIcon from '../../components/ArrowIcon.astro';
 import { SITE, WRITING, withBase } from '../../data/site';
+const writingStructuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: `Writing — ${SITE.name}`,
+  url: `${SITE.url}/writing/`,
+  description:
+    'Notes published on DEV by Raman Tiwari about honest systems, cost constraints, and open-weight AI.',
+  mainEntity: {
+    '@type': 'ItemList',
+    itemListElement: WRITING.map((entry, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      item: {
+        '@type': 'BlogPosting',
+        headline: entry.title,
+        description: entry.note,
+        datePublished: entry.isoDate,
+        url: entry.url,
+        author: { '@type': 'Person', name: SITE.name, url: `${SITE.url}/` },
+      },
+    })),
+  },
+};
 ---
 
 <BaseLayout
   title={`Writing — ${SITE.name}`}
   description="Notes published on DEV by Raman Tiwari about honest systems, cost constraints, and open-weight AI."
   activePath="/writing/"
+  structuredData={writingStructuredData}
 >
   <section class="page-intro">
     <h1>Writing</h1>

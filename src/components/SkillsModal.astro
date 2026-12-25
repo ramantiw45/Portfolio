@@ -1,0 +1,315 @@
+---
+import SkillIcon from './SkillIcon.astro';
+import { SKILLS_CATEGORIES } from '../data/site';
+
+const totalCount = SKILLS_CATEGORIES.reduce((sum, cat) => sum + cat.items.length, 0);
+---
+
+<dialog
+  class="skills-dialog"
+  id="skills-dialog"
+  aria-labelledby="skills-modal-title"
+  aria-describedby="skills-modal-desc"
+>
+  <div class="skills-card">
+    <div class="skills-head">
+      <div>
+        <h2 id="skills-modal-title">Skills &amp; Tools</h2>
+        <p id="skills-modal-desc">
+          {totalCount} tools across {SKILLS_CATEGORIES.length} categories.
+        </p>
+      </div>
+      <button
+        type="button"
+        class="skills-close"
+        id="skills-close"
+        aria-label="Close Skills & Tools card"
+      >
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+          <path
+            d="M3 3L11 11M11 3L3 11"
+            stroke="currentColor"
+            stroke-width="1.4"
+            stroke-linecap="round"
+          />
+        </svg>
+      </button>
+    </div>
+
+    <div class="categories-grid">
+      {SKILLS_CATEGORIES.map((group) => (
+        <section class="category-block" aria-label={group.category}>
+          <div class="category-head">
+            <h3>{group.category}</h3>
+            <span class="category-count tabular">{group.items.length}</span>
+          </div>
+          <ul class="category-list">
+            {group.items.map((item) => (
+              <li class="cat-chip">
+                <span class="cat-icon" aria-hidden="true">
+                  <SkillIcon name={item.icon} size={16} />
+                </span>
+                <span>{item.label}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+  </div>
+</dialog>
+
+<script is:inline>
+  (() => {
+    const dialog = document.getElementById('skills-dialog');
+    const closeBtn = document.getElementById('skills-close');
+    if (!dialog) return;
+
+    let lastTrigger = null;
+
+    const openDialog = (trigger) => {
+      lastTrigger = trigger || null;
+      if (typeof dialog.showModal === 'function') {
+        dialog.showModal();
+      } else {
+        dialog.setAttribute('open', '');
+      }
+      if (closeBtn) window.setTimeout(() => closeBtn.focus(), 40);
+    };
+
+    const closeDialog = () => {
+      if (typeof dialog.close === 'function' && dialog.open) {
+        dialog.close();
+      } else {
+        dialog.removeAttribute('open');
+      }
+      if (lastTrigger && typeof lastTrigger.focus === 'function') {
+        lastTrigger.focus();
+      }
+    };
+
+    document.querySelectorAll('[data-open-skills]').forEach((btn) => {
+      btn.addEventListener('click', () => openDialog(btn));
+    });
+
+    if (closeBtn) closeBtn.addEventListener('click', closeDialog);
+
+    dialog.addEventListener('click', (e) => {
+      if (e.target === dialog) closeDialog();
+    });
+
+    dialog.addEventListener('close', () => {
+      if (lastTrigger && typeof lastTrigger.focus === 'function') {
+        lastTrigger.focus();
+      }
+    });
+  })();
+</script>
+
+<style>
+  .skills-dialog {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--ink);
+    width: min(760px, calc(100vw - 28px));
+    max-width: none;
+    max-height: calc(100svh - 40px);
+    overflow: visible;
+  }
+
+  .skills-dialog::backdrop {
+    background: rgba(4, 6, 12, 0.74);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+
+  .skills-dialog[open] .skills-card {
+    animation: skills-modal-in 0.28s var(--ease-out) both;
+  }
+
+  @keyframes skills-modal-in {
+    from {
+      opacity: 0;
+      transform: translateY(10px) scale(0.985);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  .skills-card {
+    max-height: calc(100svh - 40px);
+    overflow-y: auto;
+    border: 1px solid var(--hair-2);
+    border-radius: 16px;
+    background: linear-gradient(180deg, rgba(16, 21, 34, 0.98) 0%, rgba(11, 15, 24, 0.98) 100%);
+    padding: 24px 26px 26px;
+    box-shadow:
+      0 24px 64px rgba(2, 4, 10, 0.78),
+      0 0 0 1px rgba(214, 222, 238, 0.04);
+  }
+
+  .skills-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--hair);
+    margin-bottom: 20px;
+  }
+
+  .skills-head h2 {
+    font-family: var(--serif);
+    font-size: 29px;
+    line-height: 1.08;
+    letter-spacing: 0.002em;
+    color: var(--ink);
+  }
+
+  .skills-head p {
+    margin-top: 5px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+  }
+
+  .skills-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    border: 1px solid var(--hair);
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    flex: none;
+    transition:
+      color 0.2s var(--ease-out),
+      border-color 0.2s var(--ease-out),
+      background-color 0.2s var(--ease-out);
+  }
+
+  .skills-close:hover {
+    color: var(--ink);
+    border-color: var(--hair-2);
+    background: var(--tint);
+  }
+
+  .categories-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .category-block {
+    padding: 16px 18px 18px;
+    border: 1px solid var(--hair);
+    border-radius: var(--radius);
+    background: rgba(9, 13, 22, 0.56);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .category-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .category-head h3 {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    font-weight: 500;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    color: var(--body);
+  }
+
+  .category-count {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    color: var(--faint);
+  }
+
+  .category-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .cat-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 12px;
+    border: 1px solid var(--hair);
+    border-radius: 999px;
+    background: var(--panel);
+    color: var(--ink);
+    font-size: 13px;
+    line-height: 1.2;
+    transition:
+      border-color 0.2s var(--ease-out),
+      background-color 0.2s var(--ease-out);
+  }
+
+  .cat-chip:hover {
+    border-color: var(--hair-2);
+    background: var(--panel-2);
+  }
+
+  .cat-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 17px;
+    height: 17px;
+    flex: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .skills-dialog[open] .skills-card {
+      animation: none;
+    }
+
+    .skills-close,
+    .cat-chip {
+      transition: none;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .skills-card {
+      padding: 20px 18px 20px;
+    }
+
+    .skills-head h2 {
+      font-size: 26px;
+    }
+
+    .categories-grid {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .category-block {
+      padding: 14px 14px 16px;
+    }
+
+    .cat-chip {
+      padding: 6.5px 11px;
+      font-size: 12.5px;
+    }
+  }
+</style>

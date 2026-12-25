@@ -34,12 +34,34 @@ const orderedVideos = [...course.videos].sort((a, b) => {
   }
   return a.number - b.number;
 });
+
+const courseStructuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Course',
+      name: course.title,
+      url: `${SITE.url}/MyUpdates/${course.slug}/`,
+      description: `Study log and notes from ${course.title} (${course.channel}): ${stats.watched} of ${stats.total} lectures watched.`,
+      provider: { '@type': 'Organization', name: course.channel },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'About', item: `${SITE.url}/` },
+        { '@type': 'ListItem', position: 2, name: 'Updates', item: `${SITE.url}/MyUpdates/` },
+        { '@type': 'ListItem', position: 3, name: course.title, item: `${SITE.url}/MyUpdates/${course.slug}/` },
+      ],
+    },
+  ],
+};
 ---
 
 <BaseLayout
   title={`${course.title} — Updates — ${SITE.name}`}
   description={`Study log and notes from ${course.title} (${course.channel}): ${stats.watched} of ${stats.total} lectures watched.`}
   activePath="/MyUpdates/"
+  structuredData={courseStructuredData}
 >
   <section class="course-hero">
     <div class="crumbs">

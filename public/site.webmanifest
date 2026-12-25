@@ -1,0 +1,16 @@
+{
+  "name": "Raman Tiwari — Portfolio",
+  "short_name": "Raman Tiwari",
+  "description": "Computer Engineering student at Mumbai University focused on Java Full Stack development, backend system architecture, and cloud infrastructure.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#090C14",
+  "theme_color": "#090C14",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

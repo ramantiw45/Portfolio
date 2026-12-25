@@ -2,12 +2,14 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ArrowIcon from '../components/ArrowIcon.astro';
 import SkillIcon from '../components/SkillIcon.astro';
+import SkillsModal from '../components/SkillsModal.astro';
 import GreetingIntro from '../components/GreetingIntro.astro';
 import {
   FACTS,
   MEASURED_STATS,
   PROJECTS,
   SITE,
+  SKILLS_CATEGORIES,
   SKILLS_ROW_ONE,
   SKILLS_ROW_TWO,
   WRITING,
@@ -26,9 +28,60 @@ const activeCourse = getActiveCourse();
 const activeStats = activeCourse ? getCourseStats(activeCourse) : null;
 const latestVideos = activeCourse ? getLatestWatched(activeCourse, 5) : [];
 const completedCourses = getCompletedCourses();
+
+const homeStructuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Person',
+      '@id': `${SITE.url}/#person`,
+      name: SITE.name,
+      alternateName: SITE.handle,
+      url: `${SITE.url}/`,
+      image: `${SITE.url}/images/og.png`,
+      email: SITE.emailHref,
+      jobTitle: 'Backend + AI Engineer',
+      description: SITE.description,
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: 'Mumbai',
+        addressCountry: 'IN',
+      },
+      alumniOf: {
+        '@type': 'CollegeOrUniversity',
+        name: 'Thakur College of Engineering and Technology (TCET), Mumbai',
+      },
+      sameAs: [SITE.githubUrl, SITE.xUrl, SITE.linkedinUrl, SITE.devUrl],
+      knowsAbout: SKILLS_CATEGORIES.flatMap((group) => group.items.map((item) => item.label)),
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${SITE.url}/#website`,
+      url: `${SITE.url}/`,
+      name: SITE.name,
+      description: SITE.description,
+      inLanguage: 'en',
+      publisher: { '@id': `${SITE.url}/#person` },
+    },
+    {
+      '@type': 'ProfilePage',
+      '@id': `${SITE.url}/#profilepage`,
+      url: `${SITE.url}/`,
+      name: `${SITE.name} — Java Full Stack, Backend & AI Engineer`,
+      mainEntity: { '@id': `${SITE.url}/#person` },
+      isPartOf: { '@id': `${SITE.url}/#website` },
+    },
+  ],
+};
 ---
 
-<BaseLayout title={`${SITE.name} — Backend + AI Engineer`} activePath="/">
+<BaseLayout
+  title={`${SITE.name} — Java Full Stack, Backend & AI Engineer`}
+  description={SITE.description}
+  activePath="/"
+  ogType="profile"
+  structuredData={homeStructuredData}
+>
   <script is:inline slot="head">
     (() => {
       try {
@@ -243,13 +296,17 @@ const completedCourses = getCompletedCourses();
 
   <section class="skills-section" aria-labelledby="skills-heading" data-reveal>
     <div class="sec-head">
-      <h2 id="skills-heading">Skills &amp; tools</h2>
+      <h2 id="skills-heading">Skills &amp; Tools</h2>
       <div class="sec-meta">
         <span>Languages, cloud, editors &amp; AI workflow</span>
+        <button type="button" class="uline sec-action" data-open-skills>
+          <span>View all</span>
+          <ArrowIcon name="right" size={10} />
+        </button>
       </div>
     </div>
 
-    <div class="marquee-stack" role="region" aria-label="Skills and tools marquee">
+    <div class="marquee-stack" role="region" aria-label="Skills and Tools marquee">
       <div class="marquee-wrap">
         <div class="marquee-track track-ltr">
           <ul class="marquee-group" aria-label="Languages, cloud, and version control">
@@ -447,6 +504,8 @@ const completedCourses = getCompletedCourses();
       </a>
     </div>
   </section>
+
+  <SkillsModal />
 </BaseLayout>
 
 <script is:inline>
@@ -738,7 +797,9 @@ const completedCourses = getCompletedCourses();
     line-height: 1.72;
     color: var(--body);
     text-align: justify;
+    text-justify: inter-word;
     hyphens: auto;
+    -webkit-hyphens: auto;
   }
 
   .studying-section {
@@ -928,6 +989,22 @@ const completedCourses = getCompletedCourses();
 
   .skills-section {
     margin-top: 72px;
+  }
+
+  .sec-action {
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid var(--link-line);
+    padding: 0 0 2px;
+    font: inherit;
+    letter-spacing: inherit;
+    color: var(--body);
+    cursor: pointer;
+  }
+
+  .sec-action:hover {
+    color: var(--white);
+    border-color: var(--link-line-strong);
   }
 
   .marquee-stack {
@@ -1389,8 +1466,10 @@ const completedCourses = getCompletedCourses();
     .about-copy p {
       font-size: 14.5px;
       line-height: 1.68;
-      text-align: left;
-      hyphens: none;
+      text-align: justify;
+      text-justify: inter-word;
+      hyphens: auto;
+      -webkit-hyphens: auto;
     }
 
     .stats-grid {

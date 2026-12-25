@@ -7,12 +7,35 @@ import { formatShortDate, getAllCourses, getCourseStats } from '../../data/learn
 const courses = getAllCourses();
 const activeCourses = courses.filter((c) => c.status === 'active');
 const completedCourses = courses.filter((c) => c.status === 'completed');
+
+const updatesStructuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: `Updates — ${SITE.name}`,
+  url: `${SITE.url}/MyUpdates/`,
+  description:
+    'Courses and YouTube playlists Raman Tiwari is studying, complete with progress and written takeaways.',
+  mainEntity: {
+    '@type': 'ItemList',
+    itemListElement: courses.map((course, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      item: {
+        '@type': 'Course',
+        name: course.title,
+        url: `${SITE.url}/MyUpdates/${course.slug}/`,
+        provider: { '@type': 'Organization', name: course.channel },
+      },
+    })),
+  },
+};
 ---
 
 <BaseLayout
   title={`Updates — ${SITE.name}`}
   description="Courses and YouTube playlists Raman Tiwari is studying, complete with progress and written takeaways."
   activePath="/MyUpdates/"
+  structuredData={updatesStructuredData}
 >
   <section class="page-intro">
     <h1>Updates</h1>

@@ -36,6 +36,7 @@ export function withBase(path: string): string {
 }
 
 export const SITE = {
+  url: 'https://ramantiwari.me',
   name: 'Raman Tiwari',
   wordmark: 'Raman Tiwari',
   handle: '@ramantiw45',
@@ -117,6 +118,64 @@ export const SKILLS_ROW_TWO = [
   { label: 'OpenRouter', icon: 'openrouter' },
   { label: 'Groq', icon: 'groq' },
   { label: 'Jira', icon: 'jira' },
+] as const;
+
+export const SKILLS_CATEGORIES = [
+  {
+    category: 'Languages',
+    items: [
+      { label: 'Java', icon: 'java' },
+      { label: 'C++', icon: 'cplusplus' },
+      { label: 'Python', icon: 'python' },
+      { label: 'JavaScript', icon: 'javascript' },
+      { label: 'TypeScript', icon: 'typescript' },
+    ],
+  },
+  {
+    category: 'Web & Data',
+    items: [
+      { label: 'Astro', icon: 'astro' },
+      { label: 'HTML5', icon: 'html5' },
+      { label: 'CSS', icon: 'css' },
+      { label: 'SQL', icon: 'sql' },
+    ],
+  },
+  {
+    category: 'Cloud & Infrastructure',
+    items: [
+      { label: 'AWS', icon: 'aws' },
+      { label: 'Azure', icon: 'azure' },
+      { label: 'Linux', icon: 'linux' },
+    ],
+  },
+  {
+    category: 'Editors & IDEs',
+    items: [
+      { label: 'VS Code', icon: 'vscode' },
+      { label: 'IntelliJ IDEA', icon: 'intellijidea' },
+      { label: 'Eclipse', icon: 'eclipse' },
+      { label: 'Zed', icon: 'zed' },
+    ],
+  },
+  {
+    category: 'AI Workflow',
+    items: [
+      { label: 'OpenCode', icon: 'opencode' },
+      { label: 'Antigravity', icon: 'antigravity' },
+      { label: 'Cline', icon: 'cline' },
+      { label: 'MCPs', icon: 'mcps' },
+      { label: 'OpenRouter', icon: 'openrouter' },
+      { label: 'Groq', icon: 'groq' },
+    ],
+  },
+  {
+    category: 'Version Control & Collaboration',
+    items: [
+      { label: 'Git', icon: 'git' },
+      { label: 'GitHub', icon: 'github' },
+      { label: 'Jira', icon: 'jira' },
+    ],
+  },
 ] as const;
 
 export const PROJECTS: Project[] = [
