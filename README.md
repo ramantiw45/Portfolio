@@ -13,7 +13,7 @@ Personal static portfolio built with **Astro** for **Raman Tiwari** (Computer En
 
 | Route | Purpose |
 |---|---|
-| `/` | **About (landing)** — multilingual greeting intro (`नमस्ते → Hello → …`), circular portrait, tagline, two-column justified About bio with key facts and click-to-copy email, **Currently studying** (latest 5 lectures), **Skills & Tools** (dual colored-logo marquees + categorized **View all** modal), stacked **My Work** list (`01`–`04`), measured readings panel, **Writing** list, and contact band with in-page **Say hi** card. |
+| `/` | **About (landing)** — multilingual greeting intro (`नमस्ते → Hello → …`), circular portrait, tagline, two-column justified About bio with key facts and click-to-copy email, **Skills & Tools** (dual colored-logo marquees + categorized **View all** modal), **Currently studying** (latest 5 lectures), stacked **My Work** list (`01`–`04`), measured readings panel, **Writing** list, and contact band with in-page **Say hi** card. |
 | `/work/` | Expanded equal-weight 2×2 view of all four live projects with honest-systems constraints, tech stack, four measured readings each, live links, and GitHub repository links. |
 | `/MyUpdates/` | Overview of active and completed YouTube courses with progress bars, note counts, and latest update dates. |
 | `/MyUpdates/[slug]/` | Full per-course lecture log (newest-logged first) with filters (**Watched**, **With notes**, **All**), IST completion timestamps (`#42` onward), optional X post links, YouTube links, and written takeaways. |
